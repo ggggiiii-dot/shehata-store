@@ -112,7 +112,8 @@ drop trigger if exists apps_sync_live on public.apps;
 create trigger apps_sync_live before insert or update on public.apps
     for each row execute function public.sync_live_version();
 
-create or replace view public.public_apps with (security_invoker = false) as
+drop view if exists public.public_apps;
+create view public.public_apps with (security_invoker = false) as
 select a.id, a.developer_id, a.package_name, a.store_name_ar, a.store_name_en,
     a.short_description, a.long_description, a.icon_url, a.category, a.age_min, a.age_max,
     a.permissions, a.privacy_policy_url, a.website_url, a.tags,
@@ -122,7 +123,7 @@ select a.id, a.developer_id, a.package_name, a.store_name_ar, a.store_name_en,
     coalesce(a.live_sha256, a.apk_sha256) as apk_sha256,
     coalesce(a.live_size_bytes, a.apk_size_bytes) as apk_size_bytes,
     coalesce(a.live_changelog, a.changelog) as changelog,
-    a.status, a.rejection_reason, a.download_count, a.rating_avg, a.rating_count,
+    a.status, a.download_count, a.rating_avg, a.rating_count,
     a.published_at, a.created_at, a.updated_at
 from public.apps a
 join public.profiles p on p.id = a.developer_id

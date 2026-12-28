@@ -50,7 +50,7 @@ object AppConfig {
     const val NETWORK_TIMEOUT_SECONDS: Long = 30
 
     /** أقصى حجم مسموح لملف APK عند الرفع (بالميجابايت). */
-    const val MAX_APK_MB: Int = 2047
+    const val MAX_APK_MB: Int = 1800
 
     /** حد التقييم الأعلى (من 10) كما في المواصفات. */
     const val MAX_RATING: Int = 10
