@@ -1,5 +1,7 @@
 package com.mohamedshehata.store.feature.screens.visitor
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -43,6 +45,7 @@ import com.mohamedshehata.store.feature.viewmodel.DeveloperPageViewModel
 @Composable
 fun DeveloperPageScreen(
     username: String,
+    invite: String?,
     onBack: () -> Unit,
     onOpenInfo: () -> Unit,
     onReport: () -> Unit,
@@ -52,7 +55,7 @@ fun DeveloperPageScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    LaunchedEffect(username) { viewModel.load(username) }
+    LaunchedEffect(username, invite) { viewModel.load(username, invite) }
 
     val title = state.developer?.displayName ?: stringResource(R.string.developer_page_title)
 
@@ -85,6 +88,21 @@ fun DeveloperPageScreen(
                         Text(
                             text = stringResource(R.string.developer_apps_count, developer.appsCount),
                             style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+
+                    state.message?.let { result ->
+                        Text(
+                            text = stringResource(
+                                when (result) {
+                                    "ok" -> R.string.invite_accepted
+                                    "already" -> R.string.invite_already
+                                    "own" -> R.string.invite_own
+                                    else -> R.string.invite_invalid
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                         )
                     }
 

@@ -21,6 +21,7 @@ permissions:
 concurrency:
   group: publish-app
   cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
@@ -58,6 +59,9 @@ jobs:
             git archive FETCH_HEAD fdroid | tar -x
           fi
 
+      - name: Remove hidden and deleted apps
+        run: python .github/scripts/sync_repo.py fdroid
+
       - name: Download staged APK
         run: |
           mkdir -p fdroid/repo
@@ -84,6 +88,12 @@ jobs:
           echo "PACKAGE=$PACKAGE" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
 
+      - name: Hash the APK
+        run: |
+          APK="fdroid/repo/${PACKAGE}_${VERSION_CODE}.apk"
+          echo "SHA=$(sha256sum "$APK" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "SIZE=$(stat -c%s "$APK")" >> "$GITHUB_ENV"
+
       - name: Write F-Droid metadata
         run: |
           python - <<'PY' > app_meta.json
@@ -104,13 +114,15 @@ jobs:
       - name: Rebuild and sign the index
         working-directory: fdroid
         run: |
+          # النسخ القديمة لا تبقى في الفهرس ولا على gh-pages
+          find repo -maxdepth 1 -name "${PACKAGE}_*.apk" ! -name "${PACKAGE}_${VERSION_CODE}.apk" -delete
+          # الملفات الأكبر من حد GitHub Pages تبقى في Releases فقط ولا تدخل الفهرس
+          find repo -maxdepth 1 -name "*.apk" -size +95M -delete
           fdroid update --create-metadata
           fdroid update
 
       - name: Update app row and delete staged APK
         run: |
-          SHA=$(sha256sum "fdroid/repo/$(python -c "import json;a=json.load(open('app.json'));print(a['package_name']+'_'+str(a['version_code'])+'.apk')")" | cut -d' ' -f1)
-          SIZE=$(stat -c%s "fdroid/repo/$(python -c "import json;a=json.load(open('app.json'));print(a['package_name']+'_'+str(a['version_code'])+'.apk')")")
           python .github/scripts/update_app_row.py app.json "$APK_URL" "$SHA" "$SIZE"
           python .github/scripts/delete_staged_apk.py app.json
 

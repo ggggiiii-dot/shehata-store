@@ -50,7 +50,7 @@ class AppContainer(context: Context) {
     val followRepository = FollowRepository(apiClient, authRepository, sessionManager)
     val reportRepository = ReportRepository(apiClient, authRepository, sessionManager)
     val blockRepository = BlockRepository(apiClient, sessionManager)
-    val invitationRepository = InvitationRepository(apiClient, sessionManager)
+    val invitationRepository = InvitationRepository(apiClient, authRepository, sessionManager)
     val notificationRepository = NotificationRepository(apiClient, followRepository, sessionManager)
     val statsRepository = StatsRepository(apiClient, sessionManager)
     val installRepository = InstallRepository(apiClient, sessionManager, appVersionName())

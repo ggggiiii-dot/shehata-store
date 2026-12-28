@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.core.data.remote
 
+import java.util.concurrent.TimeUnit
 import com.mohamedshehata.store.core.config.AppConfig
 import com.mohamedshehata.store.core.data.session.Session
 import com.mohamedshehata.store.core.error.StoreError
@@ -21,6 +22,12 @@ class StorageUploader(
     private val httpClient: OkHttpClient,
     private val sessionProvider: () -> Session?
 ) {
+
+    // الملفات الكبيرة تحتاج وقتًا مفتوحًا للرفع ومهلة أطول لرد الخادم
+    private val uploadClient = httpClient.newBuilder()
+        .callTimeout(0, TimeUnit.SECONDS)
+        .readTimeout(5, TimeUnit.MINUTES)
+        .build()
 
     /** يرفع ملفًا ويعيد رابطه العام. */
     suspend fun uploadPublic(
@@ -60,7 +67,7 @@ class StorageUploader(
                 .post(body)
                 .build()
 
-            httpClient.newCall(request).execute().use { response ->
+            uploadClient.newCall(request).execute().use { response ->
                 if (response.isSuccessful) AppResult.Success(Unit)
                 else AppResult.Failure(errorFor(response.code))
             }

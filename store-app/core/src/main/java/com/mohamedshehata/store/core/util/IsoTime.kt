@@ -18,7 +18,12 @@ object IsoTime {
     fun epochToIso(epochMillis: Long): String = formatter().format(Date(epochMillis))
 
     fun isoToEpoch(iso: String?): Long = try {
-        if (iso.isNullOrBlank()) 0L else formatter().parse(iso)?.time ?: 0L
+        if (iso.isNullOrBlank()) 0L else {
+            // الخادم يرسل أجزاء الثانية و+00:00، فنكتفي بأول 19 حرفًا (UTC)
+            val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+            parser.timeZone = TimeZone.getTimeZone("UTC")
+            parser.parse(iso.take(19))?.time ?: 0L
+        }
     } catch (_: Exception) {
         0L
     }

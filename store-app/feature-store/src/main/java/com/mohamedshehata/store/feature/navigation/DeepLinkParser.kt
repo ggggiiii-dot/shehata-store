@@ -26,7 +26,10 @@ object DeepLinkParser {
         if (!SAFE_ID.matches(first)) return null
         return when (uri.host?.lowercase()) {
             "app" -> StoreRoutes.appDetails(first)
-            "page" -> StoreRoutes.developerPage(first)
+            "page" -> StoreRoutes.developerPage(
+                first,
+                uri.getQueryParameter(StoreRoutes.ARG_INVITE)?.takeIf { SAFE_ID.matches(it) }
+            )
             else -> null
         }
     }

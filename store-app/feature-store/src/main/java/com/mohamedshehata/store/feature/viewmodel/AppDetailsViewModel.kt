@@ -37,6 +37,7 @@ data class AppDetailsUiState(
     val downloadState: DownloadState = DownloadState(DownloadState.Status.IDLE),
     val downloadId: Long? = null,
     val isInstalled: Boolean = false,
+    val canInstall: Boolean = true,
     val message: String? = null
 )
 
@@ -102,6 +103,23 @@ class AppDetailsViewModel(
 
     private fun isInstalled(packageName: String): Boolean =
         ApkInstallerHolder.installedVersionCode(packageName) != null
+
+    /** بعد الرجوع من الإعدادات أو من نافذة التثبيت. */
+    fun onResume() {
+        val app = _state.value.app
+        val installed = app?.let { ApkInstallerHolder.installedVersionCode(it.packageName) }
+        _state.update {
+            val download = if (it.downloadState.status != DownloadState.Status.INSTALLING) it.downloadState
+            else if (app != null && installed != null && installed >= app.versionCode) {
+                DownloadState(DownloadState.Status.IDLE)
+            } else it.downloadState.copy(status = DownloadState.Status.SUCCESSFUL)
+            it.copy(
+                canInstall = installer.canInstallPackages(),
+                isInstalled = installed != null,
+                downloadState = download
+            )
+        }
+    }
 
     fun startDownload() {
         val app = _state.value.app ?: return
@@ -170,7 +188,7 @@ class AppDetailsViewModel(
         when (val result = installer.install(path)) {
             is AppResult.Failure -> _state.update { it.copy(error = result.error) }
             is AppResult.Success -> _state.update {
-                it.copy(message = null, downloadState = it.downloadState.copy(status = DownloadState.Status.INSTALLING))
+                it.copy(error = null, message = null, downloadState = it.downloadState.copy(status = DownloadState.Status.INSTALLING))
             }
         }
     }

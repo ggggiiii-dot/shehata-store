@@ -12,6 +12,9 @@ data class PublishRequest(
 )
 
 @Serializable
+data class RebuildRequest(val rebuild: Boolean)
+
+@Serializable
 data class PublishResponse(
     val status: String = "",
     val message: String = ""
@@ -25,4 +28,7 @@ interface PublishApi {
 
     @POST("functions/v1/publish-app")
     suspend fun requestPublish(@Body body: PublishRequest): PublishResponse
+
+    @POST("functions/v1/publish-app")
+    suspend fun requestRebuild(@Body body: RebuildRequest): PublishResponse
 }

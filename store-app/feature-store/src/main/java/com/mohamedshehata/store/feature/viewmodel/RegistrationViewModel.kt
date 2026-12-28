@@ -117,6 +117,7 @@ class RegistrationViewModel(
                         _state.update {
                             it.copy(
                                 isLoading = false,
+                                error = StoreError.Validation(com.mohamedshehata.store.core.R.string.error_username_taken),
                                 fieldErrors = it.fieldErrors + (RegField.USERNAME to com.mohamedshehata.store.core.R.string.error_username_taken)
                             )
                         }

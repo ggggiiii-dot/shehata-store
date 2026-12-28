@@ -1,5 +1,9 @@
 package com.mohamedshehata.store.feature.navigation
 
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import com.mohamedshehata.store.feature.viewmodel.RegistrationViewModel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavHostController
@@ -65,26 +69,30 @@ fun StoreNavHost(
             )
         }
 
-        composable(StoreRoutes.REGISTER) {
+        composable(StoreRoutes.REGISTER) { entry ->
             RegisterScreen(
+                viewModel = registrationViewModel(navController, entry),
                 onBack = { navController.popBackStack() },
                 onNext = { navController.navigate(StoreRoutes.REGISTER_PAGE_NAME) }
             )
         }
-        composable(StoreRoutes.REGISTER_PAGE_NAME) {
+        composable(StoreRoutes.REGISTER_PAGE_NAME) { entry ->
             PageNameScreen(
+                viewModel = registrationViewModel(navController, entry),
                 onBack = { navController.popBackStack() },
                 onNext = { navController.navigate(StoreRoutes.REGISTER_AI) }
             )
         }
-        composable(StoreRoutes.REGISTER_AI) {
+        composable(StoreRoutes.REGISTER_AI) { entry ->
             AiDeclarationScreen(
+                viewModel = registrationViewModel(navController, entry),
                 onBack = { navController.popBackStack() },
                 onNext = { navController.navigate(StoreRoutes.REGISTER_PRIVACY) }
             )
         }
-        composable(StoreRoutes.REGISTER_PRIVACY) {
+        composable(StoreRoutes.REGISTER_PRIVACY) { entry ->
             PrivacyScreen(
+                viewModel = registrationViewModel(navController, entry),
                 onBack = { navController.popBackStack() },
                 onCreated = {
                     navController.navigate(StoreRoutes.DASHBOARD) {
@@ -105,11 +113,19 @@ fun StoreNavHost(
 
         composable(
             route = StoreRoutes.DEVELOPER_PAGE,
-            arguments = listOf(navArgument(StoreRoutes.ARG_USERNAME) { type = NavType.StringType })
+            arguments = listOf(
+                navArgument(StoreRoutes.ARG_USERNAME) { type = NavType.StringType },
+                navArgument(StoreRoutes.ARG_INVITE) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                }
+            )
         ) { entry ->
             val username = entry.arguments?.getString(StoreRoutes.ARG_USERNAME).orEmpty()
             DeveloperPageScreen(
                 username = username,
+                invite = entry.arguments?.getString(StoreRoutes.ARG_INVITE),
                 onBack = { navController.popBackStack() },
                 onOpenInfo = { navController.navigate(StoreRoutes.developerInfo(username)) },
                 onReport = { navController.navigate(StoreRoutes.reportPage(username)) },
@@ -223,4 +239,14 @@ fun StoreNavHost(
             AppStatsScreen(appId = appId, onBack = { navController.popBackStack() })
         }
     }
+}
+
+@Composable
+private fun registrationViewModel(
+    navController: NavHostController,
+    entry: NavBackStackEntry
+): RegistrationViewModel {
+    // نسخة واحدة لكل خطوات التسجيل، وإلا تضيع البيانات بين الشاشات
+    val owner = remember(entry) { navController.getBackStackEntry(StoreRoutes.REGISTER) }
+    return viewModel(viewModelStoreOwner = owner, factory = RegistrationViewModel.Factory)
 }

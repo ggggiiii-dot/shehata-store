@@ -1,5 +1,8 @@
 package com.mohamedshehata.store.core.error
 
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
 import com.mohamedshehata.store.core.R
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -68,7 +71,17 @@ object SupabaseErrorMapper {
 
     private fun readBody(exception: HttpException): SupabaseErrorBody? = try {
         val raw = exception.response()?.errorBody()?.string()
-        if (raw.isNullOrBlank()) null else json.decodeFromString<SupabaseErrorBody>(raw)
+        if (raw.isNullOrBlank()) null else {
+            // خدمة المصادقة ترسل code رقمًا وPostgres يرسله نصًا، فنقرأ الاثنين
+            val fields = json.parseToJsonElement(raw).jsonObject
+            fun text(name: String) = (fields[name] as? JsonPrimitive)?.contentOrNull
+            SupabaseErrorBody(
+                code = text("code"),
+                message = text("message"),
+                error_description = text("error_description"),
+                msg = text("msg")
+            )
+        }
     } catch (_: Exception) {
         null
     }

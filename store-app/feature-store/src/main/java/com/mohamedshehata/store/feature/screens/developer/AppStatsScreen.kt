@@ -1,5 +1,10 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import com.mohamedshehata.store.core.ui.common.SmallTextButton
+import com.mohamedshehata.store.core.ui.common.ConfirmDialog
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -96,7 +101,16 @@ fun AppStatsScreen(
                     if (state.reviews.isEmpty()) {
                         item { Text(stringResource(R.string.app_stats_reviews_empty)) }
                     } else {
-                        items(state.reviews, key = { it.id }) { review -> StatsReviewRow(review) }
+                        items(state.reviews, key = { it.id }) { review ->
+                            val label = stringResource(
+                                R.string.blocked_review_label, review.rating, app?.displayName.orEmpty()
+                            )
+                            StatsReviewRow(
+                                review = review,
+                                isBlocked = review.userId in state.blockedIds,
+                                onBlock = { viewModel.block(review.userId, label) }
+                            )
+                        }
                     }
                 }
             }
@@ -145,7 +159,20 @@ private fun versionStatusLabel(status: String): String = when (status) {
 }
 
 @Composable
-private fun StatsReviewRow(review: Review) {
+private fun StatsReviewRow(review: Review, isBlocked: Boolean, onBlock: () -> Unit) {
+    var confirm by remember { mutableStateOf(false) }
+    if (confirm) {
+        ConfirmDialog(
+            title = stringResource(R.string.blocked_from_review),
+            message = stringResource(R.string.blocked_from_review_confirm),
+            destructive = true,
+            onConfirm = {
+                confirm = false
+                onBlock()
+            },
+            onDismiss = { confirm = false }
+        )
+    }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -160,6 +187,18 @@ private fun StatsReviewRow(review: Review) {
             val notes = review.notes
             if (!notes.isNullOrBlank()) {
                 Text(text = notes, style = MaterialTheme.typography.bodyLarge)
+            }
+            Text(
+                text = stringResource(R.string.blocked_user_id_value, review.userId),
+                style = MaterialTheme.typography.bodySmall
+            )
+            if (isBlocked) {
+                Text(text = stringResource(R.string.blocked_added), style = MaterialTheme.typography.bodyMedium)
+            } else {
+                SmallTextButton(
+                    text = stringResource(R.string.blocked_from_review),
+                    onClick = { confirm = true }
+                )
             }
         }
     }

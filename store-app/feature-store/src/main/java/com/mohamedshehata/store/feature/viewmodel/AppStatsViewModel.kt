@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.feature.viewmodel
 
+import com.mohamedshehata.store.core.data.repository.BlockRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -24,6 +25,7 @@ data class AppStatsUiState(
     val reviews: List<Review> = emptyList(),
     /** سجل الإصدارات: ما نُشر، وما ينتظر المراجعة، وما رُفض وبأي سبب. */
     val versions: List<AppVersion> = emptyList(),
+    val blockedIds: Set<String> = emptySet(),
     val isLoading: Boolean = false,
     val error: StoreError? = null
 )
@@ -31,7 +33,8 @@ data class AppStatsUiState(
 /** إحصائيات تطبيق واحد: التنزيلات، متوسط التقييم، والمراجعات. */
 class AppStatsViewModel(
     private val appRepository: AppRepository,
-    private val reviewRepository: ReviewRepository
+    private val reviewRepository: ReviewRepository,
+    private val blockRepository: BlockRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AppStatsUiState())
@@ -46,7 +49,26 @@ class AppStatsViewModel(
                     _state.update { it.copy(app = result.data, isLoading = false) }
                     loadReviews(appId)
                     loadVersions(appId)
+                    loadBlocked()
                 }
+            }
+        }
+    }
+
+    private fun loadBlocked() {
+        viewModelScope.launch {
+            val result = blockRepository.list()
+            if (result is AppResult.Success) {
+                _state.update { state -> state.copy(blockedIds = result.data.map { it.blockedUserId }.toSet()) }
+            }
+        }
+    }
+
+    fun block(userId: String, label: String) {
+        viewModelScope.launch {
+            when (val result = blockRepository.block(userId, label)) {
+                is AppResult.Success -> _state.update { it.copy(blockedIds = it.blockedIds + userId) }
+                is AppResult.Failure -> _state.update { it.copy(error = result.error) }
             }
         }
     }
@@ -74,7 +96,8 @@ class AppStatsViewModel(
             initializer {
                 AppStatsViewModel(
                     appRepository = AppContainerProvider.container.appRepository,
-                    reviewRepository = AppContainerProvider.container.reviewRepository
+                    reviewRepository = AppContainerProvider.container.reviewRepository,
+                    blockRepository = AppContainerProvider.container.blockRepository
                 )
             }
         }

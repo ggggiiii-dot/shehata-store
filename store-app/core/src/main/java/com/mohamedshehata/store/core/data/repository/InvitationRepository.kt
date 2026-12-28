@@ -11,6 +11,7 @@ import com.mohamedshehata.store.core.result.AppResult
 /** دعوات المطوّر إلى صفحته، بروابط تُفتح داخل المتجر. */
 class InvitationRepository(
     private val api: ApiClient,
+    private val auth: AuthRepository,
     private val sessionManager: SessionManager
 ) {
 
@@ -35,6 +36,15 @@ class InvitationRepository(
     }
 
     /** رابط الدعوة: يفتح صفحة المطوّر في المتجر مباشرة. */
+    /** يحسب استخدام الدعوة ويتابع الصفحة. النتيجة: ok / already / own / invalid */
+    suspend fun redeem(code: String): AppResult<String> {
+        val session = auth.ensureSession()
+        if (session is AppResult.Failure) return session
+        return safeApiCall {
+            api.invitationsApi.redeem(com.mohamedshehata.store.core.data.remote.RedeemRequest(code))
+        }
+    }
+
     fun inviteLink(username: String, code: String): String =
         "${AppConfig.pageDeepLink(username)}?invite=$code"
 }

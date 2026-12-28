@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.admin.viewmodel
 
+import com.mohamedshehata.store.core.data.repository.AppRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -43,7 +44,8 @@ data class AdminDevelopersUiState(
 /** كل المطوّرين: حظر/تفعيل، وإحصائيات كل صفحة. */
 class AdminDevelopersViewModel(
     private val profileRepository: ProfileRepository,
-    private val statsRepository: StatsRepository
+    private val statsRepository: StatsRepository,
+    private val appRepository: AppRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AdminDevelopersUiState())
@@ -83,7 +85,10 @@ class AdminDevelopersViewModel(
             val status = if (banned) "banned" else "active"
             when (val result = profileRepository.setStatus(developerId, status)) {
                 is AppResult.Failure -> _state.update { it.copy(error = result.error) }
-                is AppResult.Success -> load()
+                is AppResult.Success -> {
+                    appRepository.requestRebuild()
+                    load()
+                }
             }
         }
     }
@@ -93,7 +98,8 @@ class AdminDevelopersViewModel(
             initializer {
                 AdminDevelopersViewModel(
                     profileRepository = AppContainerProvider.container.profileRepository,
-                    statsRepository = AppContainerProvider.container.statsRepository
+                    statsRepository = AppContainerProvider.container.statsRepository,
+                    appRepository = AppContainerProvider.container.appRepository
                 )
             }
         }

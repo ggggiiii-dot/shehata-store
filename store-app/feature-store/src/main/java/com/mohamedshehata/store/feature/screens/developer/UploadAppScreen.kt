@@ -1,5 +1,13 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import android.widget.Toast
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -51,6 +59,8 @@ fun UploadAppScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var isReading by remember { mutableStateOf(false) }
     val draft = state.draft
 
     LaunchedEffect(state.isDone) { if (state.isDone) onDone() }
@@ -59,21 +69,33 @@ fun UploadAppScreen(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            MediaCopier.copyToCache(context, uri, "upload.apk")?.let(viewModel::selectApk)
+            scope.launch {
+                isReading = true
+                val file = withContext(Dispatchers.IO) { MediaCopier.copyToCache(context, uri, "upload.apk") }
+                isReading = false
+                if (file == null) Toast.makeText(context, R.string.upload_read_failed, Toast.LENGTH_LONG).show()
+                else viewModel.selectApk(file)
+            }
         }
     }
     val iconPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            MediaCopier.copyToCache(context, uri, "icon.png")?.let(viewModel::selectIcon)
+            scope.launch {
+                withContext(Dispatchers.IO) { MediaCopier.copyToCache(context, uri, "icon.png") }
+                    ?.let(viewModel::selectIcon)
+            }
         }
     }
     val screenshotsPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetMultipleContents()
     ) { uris: List<Uri> ->
         uris.forEachIndexed { index, uri ->
-            MediaCopier.copyToCache(context, uri, "shot-$index.png")?.let(viewModel::addScreenshot)
+            scope.launch {
+                withContext(Dispatchers.IO) { MediaCopier.copyToCache(context, uri, "shot-$index-${System.nanoTime()}.png") }
+                    ?.let(viewModel::addScreenshot)
+            }
         }
     }
 
@@ -222,6 +244,8 @@ fun UploadAppScreen(
                 Text(text = message, style = MaterialTheme.typography.bodyLarge)
                 LinearProgressIndicator(progress = { progress.percent / 100f }, modifier = Modifier.fillMaxWidth())
             }
+
+            if (isReading) LoadingView(message = stringResource(R.string.upload_reading_file))
 
             if (state.isUploading) {
                 LoadingView()

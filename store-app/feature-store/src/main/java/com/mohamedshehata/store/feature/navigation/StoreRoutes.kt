@@ -27,7 +27,7 @@ object StoreRoutes {
     const val APP_SEARCH = "apps"
 
     /** مسار صفحة مطوّر: developers/{username} */
-    const val DEVELOPER_PAGE = "developers/{username}"
+    const val DEVELOPER_PAGE = "developers/{username}?invite={invite}"
     const val DEVELOPER_INFO = "developers/{username}/info"
     const val REPORT_PAGE = "developers/{username}/report"
 
@@ -41,7 +41,8 @@ object StoreRoutes {
     const val ARG_INVITE = "invite"
     const val ARG_DEVELOPER_ID = "developerId"
 
-    fun developerPage(username: String) = "developers/$username"
+    fun developerPage(username: String, invite: String? = null) =
+        "developers/$username" + if (invite == null) "" else "?invite=$invite"
     fun developerInfo(username: String) = "developers/$username/info"
     fun reportPage(username: String) = "developers/$username/report"
     fun appDetails(appId: String) = "apps/$appId"

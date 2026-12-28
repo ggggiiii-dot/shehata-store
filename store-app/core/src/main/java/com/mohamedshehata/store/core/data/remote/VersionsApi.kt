@@ -61,6 +61,9 @@ interface VersionsApi {
     @POST("rest/v1/rpc/approve_app_version")
     suspend fun approve(@Body body: ApproveVersionRequest)
 
+    @POST("rest/v1/rpc/unapprove_app_version")
+    suspend fun unapprove(@Body body: ApproveVersionRequest)
+
     @POST("rest/v1/rpc/reject_app_version")
     suspend fun reject(@Body body: RejectVersionRequest)
 

@@ -79,7 +79,10 @@ class AdminPendingAppsViewModel(
                 is AppResult.Failure -> _state.update { it.copy(busyAppId = null, error = approved.error) }
                 is AppResult.Success -> {
                     when (val publish = appRepository.requestPublish(version.appId)) {
-                        is AppResult.Failure -> _state.update { it.copy(busyAppId = null, error = publish.error) }
+                        is AppResult.Failure -> {
+                            appRepository.unapproveVersion(version.id)
+                            _state.update { it.copy(busyAppId = null, error = publish.error) }
+                        }
                         is AppResult.Success -> {
                             _state.update { it.copy(busyAppId = null, message = publish.data) }
                             load()
@@ -139,7 +142,10 @@ class AdminPendingAppsViewModel(
         viewModelScope.launch {
             when (val result = appRepository.setStatus(appId, StoreApp.STATUS_HIDDEN)) {
                 is AppResult.Failure -> _state.update { it.copy(error = result.error) }
-                is AppResult.Success -> load()
+                is AppResult.Success -> {
+                    appRepository.requestRebuild()
+                    load()
+                }
             }
         }
     }
@@ -148,7 +154,10 @@ class AdminPendingAppsViewModel(
         viewModelScope.launch {
             when (val result = appRepository.deleteApp(appId)) {
                 is AppResult.Failure -> _state.update { it.copy(error = result.error) }
-                is AppResult.Success -> load()
+                is AppResult.Success -> {
+                    appRepository.requestRebuild()
+                    load()
+                }
             }
         }
     }

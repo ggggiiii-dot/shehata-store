@@ -1,5 +1,9 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -48,6 +52,7 @@ fun EditProfileScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) { viewModel.load() }
 
@@ -55,7 +60,10 @@ fun EditProfileScreen(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            MediaCopier.copyToCache(context, uri, "avatar.png")?.let(viewModel::uploadAvatar)
+            scope.launch {
+                withContext(Dispatchers.IO) { MediaCopier.copyToCache(context, uri, "avatar.png") }
+                    ?.let(viewModel::uploadAvatar)
+            }
         }
     }
 

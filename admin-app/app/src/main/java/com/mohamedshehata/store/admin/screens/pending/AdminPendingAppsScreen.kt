@@ -1,5 +1,7 @@
 package com.mohamedshehata.store.admin.screens.pending
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,16 +60,26 @@ fun AdminPendingAppsScreen(
     StoreScreen(title = stringResource(R.string.admin_pending_title), onBack = onBack) { padding: PaddingValues ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
 
-        if (state.versions.isNotEmpty()) {
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.admin_pending_versions_title),
-                    style = MaterialTheme.typography.titleLarge
-                )
-                state.versions.forEach { version ->
+        // قائمة واحدة حتى يصل التمرير وقارئ الشاشة لكل الطلبات
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(vertical = 12.dp)
+        ) {
+            if (state.isLoading) item { LoadingView() }
+            state.error?.let { error -> item { ErrorView(error = error, onRetry = viewModel::load) } }
+
+            if (state.versions.isNotEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.admin_pending_versions_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                }
+                items(state.versions, key = { "v-" + it.id }) { version ->
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -101,27 +113,10 @@ fun AdminPendingAppsScreen(
                     }
                 }
             }
-        }
 
-        when {
-            state.isLoading -> LoadingView(modifier = Modifier.padding(padding))
-            state.error != null -> ErrorView(
-                error = state.error!!,
-                modifier = Modifier.padding(padding),
-                onRetry = viewModel::load
-            )
-            state.apps.isEmpty() -> EmptyView(
-                modifier = Modifier.padding(padding),
-                message = stringResource(R.string.admin_pending_empty)
-            )
-            else -> LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(vertical = 12.dp)
-            ) {
+            if (!state.isLoading && state.apps.isEmpty() && state.versions.isEmpty()) {
+                item { EmptyView(message = stringResource(R.string.admin_pending_empty)) }
+            }
                 items(state.apps, key = { it.id }) { app ->
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(
@@ -184,7 +179,6 @@ fun AdminPendingAppsScreen(
                         }
                     }
                 }
-            }
         }
         }
     }

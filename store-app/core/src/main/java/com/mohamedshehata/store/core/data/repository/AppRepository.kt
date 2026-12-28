@@ -196,6 +196,10 @@ class AppRepository(
             return AppResult.Failure(StoreError.Validation(R.string.error_version_must_increase))
         }
 
+        if (draft.apkSizeBytes > AppConfig.MAX_APK_MB * 1024L * 1024L) {
+            return AppResult.Failure(StoreError.Validation(R.string.error_apk_too_large))
+        }
+
         onProgress(UploadProgress(UploadStage.HASHING, 0))
         val sha = sha256(apk)
         val apkPath = "$developerId/${draft.packageName}-${draft.versionCode}.apk"
@@ -254,6 +258,13 @@ class AppRepository(
         )
     }
 
+    /** يعيد الإصدار للانتظار إذا تعذّر طلب النشر. */
+    suspend fun unapproveVersion(versionId: String): AppResult<Unit> = safeApiCall {
+        api.versionsApi.unapprove(
+            com.mohamedshehata.store.core.data.remote.ApproveVersionRequest(versionId)
+        )
+    }
+
     // ===================== إدارة =====================
 
     suspend fun deleteApp(appId: String): AppResult<Unit> = safeApiCall {
@@ -262,6 +273,8 @@ class AppRepository(
 
     /** تسجيل تنزيل: يزيد العدّاد ويظهر في إحصائيات المطوّر. */
     suspend fun recordDownload(appId: String): AppResult<Unit> {
+        // الزائر بلا جلسة يُحسب تنزيله أيضًا
+        auth.ensureSession()
         val userId = sessionManager.cached()?.userId
             ?: return AppResult.Failure(StoreError.Unauthorized())
         return safeApiCall { api.appsApi.recordDownload(DownloadInsert(appId, userId)) }
@@ -283,6 +296,12 @@ class AppRepository(
     /** يطلب من GitHub Actions بناء الفهرس وتوقيعه ورفع الـAPK بعد الموافقة. */
     suspend fun requestPublish(appId: String): AppResult<String> = safeApiCall {
         api.publishApi.requestPublish(com.mohamedshehata.store.core.data.remote.PublishRequest(appId)).message
+    }
+
+    /** يحدّث فهرس F-Droid بعد الإخفاء أو الحذف أو الحظر. */
+    suspend fun requestRebuild(): AppResult<Unit> = safeApiCall {
+        api.publishApi.requestRebuild(com.mohamedshehata.store.core.data.remote.RebuildRequest(true))
+        Unit
     }
 
     // ===================== مساعدات =====================

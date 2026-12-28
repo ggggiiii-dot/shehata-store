@@ -62,6 +62,23 @@ Deno.serve(async (req: Request) => {
   let appId = "";
   try {
     const payload = await req.json();
+    if (payload?.rebuild === true) {
+      const owner = Deno.env.get("GITHUB_OWNER");
+      const repo = Deno.env.get("GITHUB_REPO");
+      const token = Deno.env.get("GITHUB_TOKEN");
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/dispatches`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ event_type: "rebuild-index" }),
+      });
+      return res.ok
+        ? respond({ status: "ok", message: "rebuild started" })
+        : respond({ status: "error", message: `github dispatch failed: ${res.status}` }, 502);
+    }
     appId = String(payload?.app_id ?? "");
   } catch {
     return respond({ status: "error", message: "invalid body" }, 400);

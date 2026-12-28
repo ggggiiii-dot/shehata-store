@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.feature.screens.visitor
 
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -56,6 +57,10 @@ fun AppDetailsScreen(
     val context = LocalContext.current
 
     LaunchedEffect(appId) { viewModel.load(appId) }
+    LifecycleResumeEffect(appId) {
+        viewModel.onResume()
+        onPauseOrDispose { }
+    }
 
     val title = state.app?.displayName ?: stringResource(R.string.app_title)
 
@@ -74,7 +79,7 @@ fun AppDetailsScreen(
         val app = state.app
         when {
             state.isLoading -> LoadingView(modifier = Modifier.padding(padding))
-            state.error != null -> ErrorView(error = state.error!!, modifier = Modifier.padding(padding))
+            state.error != null && app == null -> ErrorView(error = state.error!!, modifier = Modifier.padding(padding))
             app == null -> LoadingView(modifier = Modifier.padding(padding))
             else -> LazyColumn(
                 modifier = Modifier
@@ -127,6 +132,8 @@ fun AppDetailsScreen(
                 item { InstallBlock(state = state, viewModel = viewModel, onInstallPermission = {
                     viewModel.openInstallPermissionSettings(context)
                 }) }
+
+                state.error?.let { error -> item { ErrorView(error = error) } }
 
                 item {
                     SecondaryButton(
@@ -213,7 +220,7 @@ private fun InstallBlock(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         when (download.status) {
             DownloadState.Status.IDLE -> {
-                if (!viewModel.canInstallPackages()) {
+                if (!state.canInstall) {
                     SecondaryButton(
                         text = stringResource(com.mohamedshehata.store.core.R.string.install_permission_button),
                         onClick = onInstallPermission
@@ -238,9 +245,9 @@ private fun InstallBlock(
                 )
             }
             DownloadState.Status.SUCCESSFUL -> {
-                Text(text = stringResource(R.string.app_installed), style = MaterialTheme.typography.bodyLarge)
+                Text(text = stringResource(R.string.app_download_done), style = MaterialTheme.typography.bodyLarge)
                 PrimaryButton(
-                    text = stringResource(R.string.app_installing),
+                    text = stringResource(R.string.app_install),
                     onClick = viewModel::installDownloaded
                 )
             }

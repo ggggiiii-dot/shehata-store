@@ -19,7 +19,13 @@ data class InvitationInsert(
 )
 
 /** دعوات المطوّر: تُنشأ وتُقرأ من صاحب الصفحة فقط. */
+@Serializable
+data class RedeemRequest(@SerialName("p_code") val code: String)
+
 interface InvitationsApi {
+
+    @POST("rest/v1/rpc/redeem_invitation")
+    suspend fun redeem(@Body body: RedeemRequest): String
 
     @GET("rest/v1/invitations")
     suspend fun list(

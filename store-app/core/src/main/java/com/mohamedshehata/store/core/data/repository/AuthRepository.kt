@@ -25,6 +25,8 @@ class AuthRepository(
 
     /** جلسة الزائر: تُنشأ مرة واحدة عند أول إجراء يحتاج مستخدمًا (تقييم، متابعة). */
     suspend fun ensureSession(): AppResult<Session> {
+        // رابط يفتح التطبيق قد يسبق استعادة الجلسة
+        if (sessionManager.cached() == null) sessionManager.restore()
         val existing = sessionManager.cached()
         if (existing != null && !existing.isExpiring()) return AppResult.Success(existing)
         if (existing != null) {

@@ -30,6 +30,8 @@ data class AppDraft(
             longDescription.isNotBlank() &&
             category.isNotBlank() &&
             ageMin != null && ageMax != null &&
+            ageMin in 0..120 && ageMax in ageMin..120 &&
+            shortDescription.trim().length <= 200 &&
             packageName.isNotBlank() &&
             versionCode > 0
 }

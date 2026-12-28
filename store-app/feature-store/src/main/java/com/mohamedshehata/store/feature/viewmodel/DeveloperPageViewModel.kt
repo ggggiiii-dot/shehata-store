@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.feature.viewmodel
 
+import com.mohamedshehata.store.core.data.repository.InvitationRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -33,7 +34,8 @@ data class DeveloperPageUiState(
 class DeveloperPageViewModel(
     private val profileRepository: ProfileRepository,
     private val appRepository: AppRepository,
-    private val followRepository: FollowRepository
+    private val followRepository: FollowRepository,
+    private val invitationRepository: InvitationRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(DeveloperPageUiState())
@@ -41,7 +43,7 @@ class DeveloperPageViewModel(
 
     private var loadedUsername: String? = null
 
-    fun load(username: String) {
+    fun load(username: String, invite: String? = null) {
         if (loadedUsername == username) return
         loadedUsername = username
         _state.update { it.copy(isLoading = true, error = null) }
@@ -55,10 +57,21 @@ class DeveloperPageViewModel(
                     } else {
                         _state.update { it.copy(developer = developer) }
                         loadApps(developer.id)
-                        loadFollowState(developer.id)
+                        if (invite == null) loadFollowState(developer.id)
+                        else redeem(invite, developer.id)
                     }
                 }
             }
+        }
+    }
+
+    private fun redeem(code: String, developerId: String) {
+        viewModelScope.launch {
+            when (val result = invitationRepository.redeem(code)) {
+                is AppResult.Success -> _state.update { it.copy(message = result.data) }
+                is AppResult.Failure -> _state.update { it.copy(error = result.error) }
+            }
+            loadFollowState(developerId)
         }
     }
 
@@ -109,7 +122,8 @@ class DeveloperPageViewModel(
                 DeveloperPageViewModel(
                     profileRepository = AppContainerProvider.container.profileRepository,
                     appRepository = AppContainerProvider.container.appRepository,
-                    followRepository = AppContainerProvider.container.followRepository
+                    followRepository = AppContainerProvider.container.followRepository,
+                    invitationRepository = AppContainerProvider.container.invitationRepository
                 )
             }
         }

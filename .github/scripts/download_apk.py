@@ -6,6 +6,7 @@
 """
 import json
 import os
+import shutil
 import sys
 import urllib.request
 from pathlib import Path
@@ -30,7 +31,8 @@ def main() -> int:
     file_name = f"{app['package_name']}_{app['version_code']}.apk"
     destination = target_dir / file_name
     with urllib.request.urlopen(request, timeout=600) as response:
-        destination.write_bytes(response.read())
+        with destination.open("wb") as handle:
+            shutil.copyfileobj(response, handle, 1024 * 1024)
     print(destination)
     return 0
 

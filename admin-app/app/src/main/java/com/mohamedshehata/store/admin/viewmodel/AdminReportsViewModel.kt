@@ -65,6 +65,7 @@ class AdminReportsViewModel(
                 is AppResult.Failure -> _state.update { it.copy(error = ban.error) }
                 is AppResult.Success -> {
                     hideAllApps(developerId)
+                    appRepository.requestRebuild()
                     reportRepository.setStatus(reportId, ReportItem.STATUS_REVIEWED)
                     load()
                 }
