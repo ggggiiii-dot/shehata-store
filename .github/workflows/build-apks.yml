@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -68,3 +68,74 @@ jobs:
             store-app/app/build/outputs/apk/release/*.apk
             admin-app/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+  publish-index:
+    # يبني فهرس F-Droid الموقّع من الـAPK المضغوط وينشره على gh-pages تلقائيًا.
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: debug-apks
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fdroidserver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openjdk-17-jdk-headless apksigner
+          python -m pip install --upgrade pip fdroidserver
+
+      - name: Restore published repo
+        run: |
+          mkdir -p fdroid
+          if git fetch origin gh-pages; then
+            git archive FETCH_HEAD fdroid | tar -x || true
+          fi
+
+      - name: Stage release APKs
+        run: |
+          set -euo pipefail
+          VC=$(grep -E '^storeVersionCode=' store-app/gradle.properties | cut -d= -f2)
+          mkdir -p fdroid/repo
+          rm -f fdroid/repo/com.mohamedshehata.store_*.apk fdroid/repo/com.mohamedshehata.storeadmin_*.apk
+          cp store-app/app/build/outputs/apk/release/app-release.apk "fdroid/repo/com.mohamedshehata.store_${VC}.apk"
+          cp admin-app/app/build/outputs/apk/release/app-release.apk "fdroid/repo/com.mohamedshehata.storeadmin_${VC}.apk"
+          ls -la fdroid/repo
+
+      - name: Configure fdroidserver
+        run: |
+          echo "${{ secrets.FDROID_CONFIG_YML_B64 }}" | base64 -d > fdroid/config.yml
+          echo "${{ secrets.FDROID_KEYSTORE_B64 }}" | base64 -d > fdroid/keystore.p12
+          chmod 600 fdroid/config.yml
+
+      - name: Rebuild and sign index
+        working-directory: fdroid
+        run: |
+          fdroid update --create-metadata
+          fdroid update
+
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OUT=$(mktemp -d)
+          git clone -q --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$OUT"
+          rm -rf "$OUT/fdroid"
+          cp -r fdroid "$OUT/fdroid"
+          cd "$OUT"
+          git config user.name "store-bot"
+          git config user.email "store-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "نشر فهرس F-Droid من CI"
+          git push -q origin gh-pages
