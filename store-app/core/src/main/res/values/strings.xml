@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ نصوص عامة مشتركة بين تطبيق المتجر وتطبيق الإدارة ============ -->
+    <string name="common_ok">حسنًا</string>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_next">التالي</string>
+    <string name="common_save">حفظ</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_retry">إعادة المحاولة</string>
+    <string name="common_close">إغلاق</string>
+    <string name="common_loading">جارٍ التحميل…</string>
+    <string name="common_copy">نسخ</string>
+    <string name="common_copied">تم النسخ</string>
+    <string name="common_copy_hint">زر النسخ، أو ضغطة طويلة على الحقل للنسخ</string>
+    <string name="common_share">مشاركة</string>
+    <string name="common_optional">اختياري</string>
+    <string name="common_required">إجباري</string>
+    <string name="common_empty">لا يوجد شيء لعرضه</string>
+    <string name="common_search">بحث</string>
+    <string name="common_refresh">تحديث</string>
+    <string name="common_yes">نعم</string>
+    <string name="common_no">لا</string>
+    <string name="common_confirm">تأكيد</string>
+    <string name="common_send">إرسال</string>
+    <string name="common_edit">تعديل</string>
+    <string name="common_open">فتح</string>
+    <string name="common_status_loading">جارٍ التنفيذ…</string>
+    <string name="common_field_required">هذا الحقل مطلوب</string>
+    <string name="common_saved">تم الحفظ</string>
+    <string name="common_deleted">تم الحذف</string>
+
+    <!-- ============ الأخطاء (تُعرض بالعربية دائمًا، بلا تفاصيل تقنية) ============ -->
+    <string name="error_network">لا يوجد اتصال بالإنترنت، أو تعذّر الوصول إلى الخادم. تحقّق من الاتصال ثم أعد المحاولة.</string>
+    <string name="error_timeout">انتهت مهلة الاتصال بالخادم. أعد المحاولة.</string>
+    <string name="error_unauthorized">انتهت جلستك أو غير صالحة. سجّل الدخول من جديد.</string>
+    <string name="error_forbidden">لا تملك صلاحية لهذا الإجراء.</string>
+    <string name="error_not_found">العنصر المطلوب غير موجود، أو حُذف.</string>
+    <string name="error_conflict">هذه البيانات موجودة بالفعل.</string>
+    <string name="error_server">حدث خطأ في الخادم. أعد المحاولة بعد قليل.</string>
+    <string name="error_unknown">حدث خطأ غير متوقع. أعد المحاولة.</string>
+    <string name="error_validation_generic">البيانات غير صحيحة، راجع الحقول المطلوبة.</string>
+    <string name="error_username_taken">اسم المستخدم مستخدم بالفعل، اختر اسمًا آخر.</string>
+    <string name="error_email_taken">هذا البريد مسجّل بالفعل.</string>
+    <string name="error_email_invalid">البريد الإلكتروني غير صالح.</string>
+    <string name="error_password_weak">كلمة المرور ضعيفة: 8 أحرف على الأقل، وحرف كبير وصغير ورقم ورمز.</string>
+    <string name="error_wrong_credentials">البريد أو كلمة المرور غير صحيحة.</string>
+    <string name="error_rate_limited">محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد المحاولة.</string>
+    <string name="error_upload_failed">تعذّر رفع الملف. تحقّق من الاتصال وحجم الملف ثم أعد المحاولة.</string>
+    <string name="error_file_too_large">حجم الملف أكبر من الحد المسموح.</string>
+    <string name="error_download_failed">تعذّر بدء التنزيل. تحقّق من الرابط والاتصال.</string>
+    <string name="error_install_permission">التطبيق يحتاج إذن «تثبيت تطبيقات غير معروفة» من إعدادات الجهاز لتثبيت الحزم.</string>
+    <string name="error_invalid_apk">الملف المختار ليس ملف APK صالحًا.</string>
+    <string name="error_package_mismatch">اسم حزمة الملف لا يطابق حزمة التطبيق المحدَّد، لذلك لا يمكن اعتباره تحديثًا.</string>
+    <string name="error_session_expired">انتهت الجلسة. سجّل الدخول من جديد.</string>
+    <string name="error_email_confirmation_required">تم إنشاء الحساب، لكن المشروع يطلب تأكيد البريد قبل الدخول. افتح رسالة التأكيد ثم سجّل الدخول.</string>
+    <string name="error_anonymous_disabled">تسجيل الدخول مطلوب لهذا الإجراء. فعّل «تسجيل الدخول المجهول» في إعدادات Supabase ليستطيع الزائر التقييم والمتابعة بلا حساب.</string>
+    <string name="error_profile_missing">لا يوجد ملف شخصي مرتبط بهذا الحساب. أكمل التسجيل أولًا.</string>
+    <string name="error_account_banned">هذا الحساب محظور. تواصل مع إدارة المتجر.</string>
+    <!-- مؤشر قوة كلمة المرور -->
+    <string name="password_strength_0">ضعيفة جدًا</string>
+    <string name="password_strength_1">ضعيفة</string>
+    <string name="password_strength_2">متوسطة</string>
+    <string name="password_strength_3">قوية</string>
+    <string name="password_strength_4">قوية جدًا</string>
+    <string name="password_strength_label">قوة كلمة المرور: %1$s</string>
+    <string name="error_version_must_increase">رقم الإصدار الجديد يجب أن يكون أكبر من رقم الإصدار المنشور حاليًا.</string>
+    <string name="error_apk_too_large">حجم ملف APK أكبر من الحد المسموح في المتجر.</string>
+    <string name="error_app_not_found">التطبيق غير موجود، أو ليس لديك صلاحية عليه.</string>
+    <string name="error_report_reason_required">اختر سبب الإبلاغ أولًا.</string>
+    <string name="error_rating_range">التقييم يجب أن يكون من 1 إلى 10.</string>
+    <string name="download_notification_description">جارٍ تنزيل تطبيق من المتجر</string>
+    <!-- الإشعارات -->
+    <string name="notification_channel_updates">تحديثات التطبيقات</string>
+    <string name="notification_channel_updates_description">إشعار عند صدور تحديث لتطبيق من صفحة تتابعها</string>
+    <string name="install_permission_button">السماح بالتثبيت من الإعدادات</string>
+    <string name="error_review_already_exists">لقد قيّمت هذا التطبيق بالفعل. التقييم واحد لكل مستخدم.</string>
+</resources>

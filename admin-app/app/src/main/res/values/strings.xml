@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إدارة المتجر</string>
+
+    <!-- الدخول -->
+    <string name="admin_login_title">دخول الإدارة</string>
+    <string name="admin_login_hint">هذا التطبيق لمحمد وحده. سجّل الدخول بحساب الأدمن.</string>
+    <string name="admin_login_not_admin">هذا الحساب ليس حساب أدمن.</string>
+
+    <!-- اللوحة -->
+    <string name="admin_dashboard_title">لوحة إدارة المتجر</string>
+    <string name="admin_stats_title">أرقام المتجر</string>
+    <string name="admin_stats_developers">المطورون: %1$d</string>
+    <string name="admin_stats_apps">التطبيقات: %1$d</string>
+    <string name="admin_stats_pending">طلبات قيد المراجعة: %1$d</string>
+    <string name="admin_stats_downloads">إجمالي التنزيلات: %1$d</string>
+    <string name="admin_stats_reviews">المراجعات: %1$d</string>
+    <string name="admin_stats_reports">إبلاغات مفتوحة: %1$d</string>
+    <string name="admin_stats_installs">أجهزة ثبّتت المتجر: %1$d</string>
+    <string name="admin_open_pending">طلبات رفع التطبيقات</string>
+    <string name="admin_open_reports">الإبلاغات عن الصفحات</string>
+    <string name="admin_open_developers">كل صفحات المطورين</string>
+    <string name="admin_open_store">فتح المتجر كمستخدم</string>
+    <string name="admin_open_store_hint">يعمل كتطبيق المتجر بالكامل، ويمكنك منه إدارة صفحتك كمطوّر.</string>
+    <string name="admin_logout">تسجيل الخروج</string>
+    <string name="admin_refresh">تحديث الأرقام</string>
+
+    <!-- طلبات النشر -->
+    <string name="admin_pending_title">طلبات رفع التطبيقات</string>
+    <string name="admin_pending_empty">لا توجد طلبات قيد المراجعة.</string>
+    <string name="admin_approve">موافقة ونشر</string>
+    <string name="admin_reject">رفض</string>
+    <string name="admin_reject_reason">سبب الرفض (يظهر للمطوّر)</string>
+    <string name="admin_reject_confirm">تأكيد الرفض</string>
+    <string name="admin_approved">تمت الموافقة، وبدأ خط النشر.</string>
+    <string name="admin_rejected">تم الرفض.</string>
+    <string name="admin_review_title">مراجعة التطبيق</string>
+    <string name="admin_app_package">اسم الحزمة: %1$s</string>
+    <string name="admin_app_version">الإصدار: %1$s (%2$d)</string>
+    <string name="admin_app_developer">صاحب الصفحة: %1$s</string>
+    <string name="admin_app_sha">بصمة الملف: %1$s</string>
+    <string name="admin_app_apk_missing">لا يوجد ملف مرفوع لهذا الطلب.</string>
+    <string name="admin_hide_app">إخفاء التطبيق</string>
+    <string name="admin_delete_app">حذف التطبيق</string>
+    <string name="admin_delete_app_confirm">سيُحذف التطبيق نهائيًا مع تقييماته. لا يمكن التراجع.</string>
+
+    <!-- الإبلاغات -->
+    <string name="admin_reports_title">الإبلاغات عن الصفحات</string>
+    <string name="admin_reports_empty">لا توجد إبلاغات.</string>
+    <string name="admin_report_reason">السبب: %1$s</string>
+    <string name="admin_report_page">الصفحة: %1$s</string>
+    <string name="admin_report_dismiss">تجاهل الإبلاغ</string>
+    <string name="admin_report_delete_page">حذف الصفحة</string>
+    <string name="admin_report_delete_confirm">سيُحذف حساب المطوّر وصفحته وكل تطبيقاته. لا يمكن التراجع.</string>
+
+    <!-- المطورون -->
+    <string name="admin_developers_title">صفحات المطورين</string>
+    <string name="admin_developers_search">بحث بالاسم أو اسم المستخدم</string>
+    <string name="admin_developers_empty">لا يوجد مطوّرون.</string>
+    <string name="admin_developer_ban">حظر المطوّر</string>
+    <string name="admin_developer_unban">رفع الحظر</string>
+    <string name="admin_developer_banned">محظور</string>
+    <string name="admin_developer_active">نشط</string>
+    <string name="admin_developer_status">الحالة: %1$s</string>
+    <string name="admin_developer_apps">تطبيقاته: %1$d</string>
+    <string name="admin_developer_downloads">تنزيلات تطبيقاته: %1$d</string>
+    <string name="admin_developer_rating">متوسط تقييمه: %1$s</string>
+    <string name="admin_developer_page_stats">إحصائيات الصفحة</string>
+    <string name="admin_pending_versions_title">طلبات تحديث معلّقة</string>
+    <string name="admin_pending_versions_empty">لا توجد تحديثات معلّقة.</string>
+    <string name="admin_version_line">الإصدار الجديد: %1$s (%2$d) للتطبيق %3$s</string>
+    <string name="admin_version_approve">موافقة على التحديث ونشره</string>
+</resources>

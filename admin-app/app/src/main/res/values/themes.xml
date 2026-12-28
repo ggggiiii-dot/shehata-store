@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- لون داكن مميّز لتطبيق الإدارة، حتى لا يُخلط مع تطبيق المتجر -->
+    <style name="Theme.Admin" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/admin_background</item>
+        <item name="android:statusBarColor">@color/admin_background</item>
+        <item name="android:navigationBarColor">@color/admin_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

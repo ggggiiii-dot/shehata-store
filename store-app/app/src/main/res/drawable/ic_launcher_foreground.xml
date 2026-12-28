@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أيقونة بسيطة: مربع بحرف المتجر، تعمل على أي كثافة شاشة -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF3D7DFF"
+        android:pathData="M30,36h48v8h-48z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,50h40v6h-40z M34,62h40v6h-40z M34,74h24v6h-24z" />
+</vector>

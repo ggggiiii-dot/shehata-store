@@ -1,0 +1,13 @@
+# مثال إعداد fdroidserver لهذا المتجر.
+# انسخه إلى fdroid/config.yml في مستودع GitHub، ثم ضعه سرًّا باسم FDROID_CONFIG_YML_B64
+# (base64 -w0 fdroid/config.yml) لأن فيه كلمات مرور المفتاح.
+repo_url: https://YOUR-USER.github.io/YOUR-REPO/fdroid/repo
+repo_name: متجر شحاتة
+repo_description: متجر تطبيقات مستقل
+repo_icon: icon.png
+archive_older: 0
+keystore: keystore.p12
+repo_keyalias: store-repo
+keystorepass: CHANGE_ME
+keypass: CHANGE_ME
+keydname: CN=Store Repo, O=Store, C=EG

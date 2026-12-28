@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===================== شاشة البداية ===================== -->
+    <string name="role_title">انت داخل هنا ليه؟</string>
+    <string name="role_visitor">زائر</string>
+    <string name="role_visitor_description">تصفّح المتجر بلا تسجيل أو كلمة مرور</string>
+    <string name="role_developer">مطور</string>
+    <string name="role_developer_description">تسجيل جديد أو دخول لحساب مطوّر</string>
+
+    <!-- ===================== الدخول والتسجيل ===================== -->
+    <string name="login_title">دخول المطوّر</string>
+    <string name="login_email">البريد الإلكتروني</string>
+    <string name="login_password">كلمة المرور</string>
+    <string name="login_submit">دخول</string>
+    <string name="login_no_account">ليس لديك حساب؟ سجّل الآن</string>
+    <string name="register_title">تسجيل مطوّر جديد</string>
+    <string name="register_step_one">بيانات المطوّر</string>
+    <string name="register_name_ar">الاسم بالعربي</string>
+    <string name="register_name_en">الاسم بالإنجليزي</string>
+    <string name="register_username">اسم المستخدم</string>
+    <string name="register_username_helper">حروف إنجليزية صغيرة وأرقام وشرطة سفلية، من 3 إلى 24 حرفًا. يُبحث به عنك.</string>
+    <string name="register_password">كلمة المرور</string>
+    <string name="register_phone">رقم الهاتف</string>
+    <string name="register_address">العنوان كامل</string>
+    <string name="register_gender">الجنس</string>
+    <string name="register_gender_male">ذكر</string>
+    <string name="register_gender_female">أنثى</string>
+    <string name="register_age">العمر</string>
+    <string name="register_programming_language">لغة البرمجة</string>
+    <string name="register_app_types">نوع التطبيقات</string>
+    <string name="register_app_types_helper">اختر نوعًا واحدًا على الأقل: ويب، أندرويد قياسي، أخرى.</string>
+    <string name="register_contact_email">إيميل للتواصل</string>
+    <string name="register_contact_email_helper">هذا البريد يُعرض للزوار، وهو أيضًا بريد الدخول.</string>
+    <string name="register_whatsapp">واتساب</string>
+    <string name="register_telegram">تيليجرام</string>
+    <string name="register_contact_phone">هاتف للتواصل</string>
+    <string name="register_website">رابط الموقع</string>
+    <string name="register_extra">بيانات إضافية مفيدة</string>
+    <string name="register_next">التالي</string>
+    <string name="page_name_title">اسم صفحة تطبيقاتك</string>
+    <string name="page_name_field">اسم الصفحة</string>
+    <string name="page_name_helper">اكتب اسمًا عربيًا أو إنجليزيًا، أو اتركه فارغًا ليكون باسم المستخدم.</string>
+    <string name="ai_question_title">سؤال أخير قبل إنشاء الحساب</string>
+    <string name="ai_question_text">هل أنت مبرمج بشكل كامل أم مستخدم للـ AI؟</string>
+    <string name="ai_answer_full">مبرمج بشكل كامل</string>
+    <string name="ai_answer_assisted">أستخدم الـ AI في البرمجة</string>
+    <string name="ai_terms_body">تُراجع كل التطبيقات المرفوعة قبل نشرها. أي تطبيق يثبت أنه مُنشأ بالكامل بالذكاء الاصطناعي يُحذف من المتجر تجنّبًا للثغرات والأخطاء الأمنية، وقد يُحظر الحساب عند التكرار. بإرسال طلب النشر فأنت تُقرّ بأنك فهمت هذه الشروط وتتحمل مسؤولية محتوى تطبيقاتك.</string>
+    <string name="privacy_title">بيان الخصوصية</string>
+    <string name="privacy_consent">أوافق على بيان الخصوصية وعلى عرض البيانات الموضّحة للزوار</string>
+    <string name="terms_consent">أوافق على شروط النشر</string>
+    <string name="register_finish">إنشاء الحساب</string>
+    <string name="register_success">تم إنشاء الحساب بنجاح</string>
+
+    <!-- ===================== صفحات المطورين ===================== -->
+    <string name="developers_title">صفحات المطورين</string>
+    <string name="developers_search_hint">ابحث بالاسم أو باسم المستخدم</string>
+    <string name="developers_empty">لا توجد صفحات مطوّرين مطابقة.</string>
+    <string name="developer_page_title">صفحة المطور</string>
+    <string name="developer_info_button">معلومات حول صاحب الصفحة</string>
+    <string name="developer_info_title">معلومات صاحب الصفحة</string>
+    <string name="developer_apps_title">تطبيقات هذه الصفحة</string>
+    <string name="developer_share_page">مشاركة رابط الصفحة</string>
+    <string name="developer_report_page">الإبلاغ عن الصفحة</string>
+    <string name="developer_follow">متابعة الصفحة</string>
+    <string name="developer_unfollow">إلغاء المتابعة</string>
+    <string name="developer_following">تتابع هذه الصفحة</string>
+    <string name="developer_followers">عدد المتابعين: %1$d</string>
+    <string name="developer_apps_count">عدد التطبيقات: %1$d</string>
+    <string name="developer_label_age">العمر</string>
+    <string name="developer_label_gender">الجنس</string>
+    <string name="developer_label_address">الموقع</string>
+    <string name="developer_label_contact_email">إيميل التواصل</string>
+    <string name="developer_label_whatsapp">واتساب</string>
+    <string name="developer_label_telegram">تيليجرام</string>
+    <string name="developer_label_phone">هاتف التواصل</string>
+    <string name="developer_label_website">رابط الموقع</string>
+    <string name="developer_label_username">اسم المستخدم</string>
+    <string name="developer_label_language">لغة البرمجة</string>
+    <string name="developer_label_app_types">نوع التطبيقات</string>
+
+    <!-- ===================== صفحة التطبيق ===================== -->
+    <string name="app_title">صفحة التطبيق</string>
+    <string name="app_install">تثبيت</string>
+    <string name="app_update_install">تحديث التطبيق</string>
+    <string name="app_downloading">جارٍ التنزيل: %1$d%%</string>
+    <string name="app_installing">جارٍ التثبيت…</string>
+    <string name="app_installed">تم التثبيت</string>
+    <string name="app_download_failed">فشل التنزيل. أعد المحاولة.</string>
+    <string name="app_size">الحجم: %1$s</string>
+    <string name="app_downloads">عدد التنزيلات: %1$d</string>
+    <string name="app_rating">التقييم: %1$s من 10 (%2$d تقييم)</string>
+    <string name="app_no_rating">لا توجد تقييمات بعد</string>
+    <string name="app_reviews_title">المراجعات</string>
+    <string name="app_write_review">كتابة مراجعة</string>
+    <string name="app_version">الإصدار: %1$s (%2$d)</string>
+    <string name="app_category">التصنيف: %1$s</string>
+    <string name="app_age_range">التصنيف العمري: من %1$d إلى %2$d سنة</string>
+    <string name="app_permissions">الأذونات المطلوبة</string>
+    <string name="app_privacy_policy">سياسة الخصوصية</string>
+    <string name="app_website">موقع التطبيق</string>
+    <string name="app_short_description">وصف قصير</string>
+    <string name="app_long_description">الوصف</string>
+    <string name="app_changelog">ما الجديد في هذا الإصدار</string>
+    <string name="app_tags">الوسوم</string>
+    <string name="app_share">مشاركة رابط التطبيق</string>
+    <string name="app_pending_notice">هذا التطبيق قيد المراجعة ولم يُنشر بعد.</string>
+    <string name="app_rejected_notice">تم رفض هذا التطبيق. سبب الرفض: %1$s</string>
+
+    <!-- ===================== المراجعة والإبلاغ ===================== -->
+    <string name="review_title">كتابة مراجعة</string>
+    <string name="review_rating_label">اختر تقييمك من 1 إلى 10</string>
+    <string name="review_notes_label">ملاحظاتك</string>
+    <string name="review_submit">إرسال المراجعة</string>
+    <string name="review_sent">تم إرسال تقييمك</string>
+    <string name="report_title">الإبلاغ عن الصفحة</string>
+    <string name="report_reason_label">سبب الإبلاغ</string>
+    <string name="report_details_label">تفاصيل إضافية</string>
+    <string name="report_submit">إرسال الإبلاغ</string>
+    <string name="report_sent">تم إرسال الإبلاغ إلى إدارة المتجر</string>
+    <string name="report_reason_spam">محتوى مكرر أو دعائي</string>
+    <string name="report_reason_malware">تطبيق ضار أو خطير</string>
+    <string name="report_reason_fake">بيانات أو هوية غير صحيحة</string>
+    <string name="report_reason_copyright">انتهاك حقوق</string>
+    <string name="report_reason_other">سبب آخر</string>
+    <!-- ===================== نص بيان الخصوصية ===================== -->
+    <string name="privacy_body">نجمع من بياناتك ما تُدخله بنفسك عند التسجيل: الاسم بالعربي وبالإنجليزي، واسم المستخدم، والعمر، والجنس، والعنوان، ورقم الهاتف، وبريد التواصل، وحسابات التواصل التي تختار إضافتها، ولغة البرمجة، ونوع التطبيقات.
+
+تُعرض هذه البيانات للزوار في صفحة «معلومات حول صاحب الصفحة»، ولا تُعرض كلمة المرور لأي أحد، ولا تُحفظ داخل تطبيق المتجر؛ تتولاها خدمة المصادقة في الخادم.
+
+نحفظ إحصاءات مجمّعة عن التنزيلات والتقييمات والمتابعين، تُستخدم لعرض أرقام الصفحة ولوحة المطوّر.
+
+لا نبيع بياناتك ولا نشاركها مع أي طرف ثالث، ولا نستخدمها في الإعلانات.
+
+التقييمات تُنشر بلا اسم صريح؛ يظهر نص المراجعة ورقم التقييم فقط.
+
+يمكنك تعديل بياناتك أو حذفها في أي وقت من لوحة المطوّر، أو بمراسلة إدارة المتجر لطلب حذف الحساب بالكامل.</string>
+
+    <!-- ===================== لوحة المطوّر ===================== -->
+    <string name="dashboard_title">لوحة المطوّر</string>
+    <string name="dashboard_hello">أهلًا، %1$s</string>
+    <string name="dashboard_stats_title">إحصائيات صفحتك</string>
+    <string name="dashboard_followers">المتابعون: %1$d</string>
+    <string name="dashboard_apps">التطبيقات: %1$d</string>
+    <string name="dashboard_downloads">إجمالي التنزيلات: %1$d</string>
+    <string name="dashboard_reviews">المراجعات: %1$d</string>
+    <string name="dashboard_rating">متوسط التقييم: %1$s من 10</string>
+    <string name="dashboard_upload_app">رفع تطبيق جديد</string>
+    <string name="dashboard_issue_update">إصدار تحديث</string>
+    <string name="dashboard_my_apps">تطبيقاتي</string>
+    <string name="dashboard_edit_profile">تعديل بياناتي</string>
+    <string name="dashboard_change_password">تغيير كلمة المرور</string>
+    <string name="dashboard_notifications">إشعارات التحديثات</string>
+    <string name="dashboard_blocked">المستخدمون المحظورون</string>
+    <string name="dashboard_invitations">دعوات الصفحة</string>
+    <string name="dashboard_browse_developers">تصفح صفحات المطورين الآخرين</string>
+    <string name="dashboard_browse_hint">يفتح وضع الزائر: تتفرّج على الصفحات كما يراها أي زائر.</string>
+    <string name="dashboard_logout">تسجيل الخروج</string>
+    <string name="dashboard_share_page">مشاركة رابط صفحتي</string>
+
+    <!-- ===================== تعديل البيانات ===================== -->
+    <string name="edit_profile_title">تعديل بياناتي</string>
+    <string name="edit_profile_avatar">تغيير الصورة الرمزية</string>
+    <string name="edit_profile_saved">تم حفظ البيانات</string>
+    <string name="change_password_title">تغيير كلمة المرور</string>
+    <string name="change_password_new">كلمة المرور الجديدة</string>
+    <string name="change_password_confirm">تأكيد كلمة المرور الجديدة</string>
+    <string name="change_password_submit">تغيير كلمة المرور</string>
+    <string name="change_password_done">تم تغيير كلمة المرور</string>
+    <string name="change_password_mismatch">كلمتا المرور غير متطابقتين</string>
+
+    <!-- ===================== تطبيقاتي ===================== -->
+    <string name="my_apps_title">تطبيقاتي</string>
+    <string name="my_apps_empty">لم ترفع أي تطبيق بعد.</string>
+    <string name="app_status_pending">قيد المراجعة</string>
+    <string name="app_status_approved">منشور</string>
+    <string name="app_status_rejected">مرفوض</string>
+    <string name="app_status_hidden">مخفي</string>
+    <string name="my_apps_delete">حذف التطبيق</string>
+    <string name="my_apps_delete_confirm_title">حذف التطبيق</string>
+    <string name="my_apps_delete_confirm_message">سيُحذف التطبيق من صفحتك ومن المتجر نهائيًا، مع كل تقييماته. لا يمكن التراجع.</string>
+    <string name="my_apps_deleted">تم حذف التطبيق</string>
+    <string name="my_apps_stats">إحصائيات التطبيق</string>
+
+    <!-- ===================== رفع تطبيق ===================== -->
+    <string name="upload_title">رفع تطبيق جديد</string>
+    <string name="upload_pick_apk">اختيار ملف APK من الجهاز</string>
+    <string name="upload_no_apk">لم يُختَر ملف بعد</string>
+    <string name="upload_apk_info">اسم الحزمة: %1$s
+رقم الإصدار: %2$d
+اسم الإصدار: %3$s
+الحجم: %4$s</string>
+    <string name="upload_pick_icon">اختيار أيقونة (اختياري)</string>
+    <string name="upload_pick_screenshots">اختيار لقطات شاشة (اختياري، يمكن تخطيها)</string>
+    <string name="upload_screenshots_count">اللقطات المختارة: %1$d</string>
+    <string name="upload_name_ar">اسم التطبيق داخل المتجر (عربي)</string>
+    <string name="upload_name_en">اسم التطبيق داخل المتجر (إنجليزي)</string>
+    <string name="upload_short_desc">وصف قصير</string>
+    <string name="upload_long_desc">وصف طويل</string>
+    <string name="upload_category">التصنيف</string>
+    <string name="upload_age_min">التصنيف العمري: من</string>
+    <string name="upload_age_max">إلى</string>
+    <string name="upload_permissions">الأذونات المطلوبة (كل إذن في سطر)</string>
+    <string name="upload_tags">الوسوم (كل وسم في سطر)</string>
+    <string name="upload_privacy_url">رابط سياسة الخصوصية</string>
+    <string name="upload_website_url">رابط موقع التطبيق</string>
+    <string name="upload_changelog">ما الجديد في هذا الإصدار</string>
+    <string name="upload_submit">إرسال طلب النشر</string>
+    <string name="upload_sent">تم إرسال التطبيق للمراجعة</string>
+    <string name="upload_progress_hashing">جارٍ حساب بصمة الملف…</string>
+    <string name="upload_progress_apk">جارٍ رفع ملف APK: %1$d%%</string>
+    <string name="upload_progress_icon">جارٍ رفع الأيقونة: %1$d%%</string>
+    <string name="upload_progress_screenshots">جارٍ رفع لقطات الشاشة: %1$d%%</string>
+    <string name="upload_progress_saving">جارٍ حفظ البيانات…</string>
+    <string name="upload_incomplete">أكمل الحقول الإجبارية واختر ملف APK أولًا.</string>
+
+    <!-- ===================== إصدار تحديث ===================== -->
+    <string name="update_title">إصدار تحديث</string>
+    <string name="update_choose_app">اختر التطبيق</string>
+    <string name="update_pick_apk">اختيار ملف APK الجديد</string>
+    <string name="update_current_version">الإصدار الحالي: %1$s (%2$d)</string>
+    <string name="update_new_version">الإصدار الجديد: %1$s (%2$d)</string>
+    <string name="update_submit">إرسال التحديث للمراجعة</string>
+    <string name="update_sent">تم إرسال التحديث للمراجعة</string>
+    <string name="update_package_mismatch">اسم حزمة الملف (%1$s) لا يطابق حزمة التطبيق (%2$s).</string>
+    <string name="update_no_apps">لا توجد تطبيقات منشورة يمكن تحديثها.</string>
+
+    <!-- ===================== إحصائيات تطبيق ===================== -->
+    <string name="app_stats_title">إحصائيات التطبيق</string>
+    <string name="app_stats_downloads">التنزيلات: %1$d</string>
+    <string name="app_stats_rating">متوسط التقييم: %1$s من 10</string>
+    <string name="app_stats_reviews">عدد المراجعات: %1$d</string>
+    <string name="app_stats_reviews_empty">لا توجد مراجعات بعد.</string>
+
+    <!-- ===================== الحظر والدعوات ===================== -->
+    <string name="blocked_title">المستخدمون المحظورون</string>
+    <string name="blocked_empty">لا يوجد مستخدمون محظورون من صفحتك.</string>
+    <string name="blocked_add">حظر مستخدم بالمعرّف</string>
+    <string name="blocked_user_id_label">معرّف المستخدم</string>
+    <string name="blocked_label_label">اسم أو ملاحظة للتعريف</string>
+    <string name="blocked_added">تم الحظر</string>
+    <string name="blocked_removed">تم إلغاء الحظر</string>
+    <string name="blocked_remove">إلغاء الحظر</string>
+    <string name="invitations_title">دعوات الصفحة</string>
+    <string name="invitations_empty">لا توجد دعوات بعد.</string>
+    <string name="invitations_create">إنشاء دعوة جديدة</string>
+    <string name="invitations_link">رابط الدعوة</string>
+    <string name="invitations_uses">الاستخدامات: %1$d من %2$d</string>
+    <string name="invitations_created">تم إنشاء الدعوة</string>
+    <string name="invitations_share">مشاركة رابط الدعوة</string>
+
+    <!-- ===================== الإشعارات ===================== -->
+    <string name="notifications_title">إشعارات التحديثات</string>
+    <string name="notifications_empty">لا توجد إشعارات جديدة.</string>
+    <string name="notifications_mark_read">تحديد الكل كمقروء</string>
+
+    <!-- ===================== المشاركة ===================== -->
+    <string name="share_chooser_title">مشاركة عبر</string>
+    <string name="share_page_text">صفحة %1$s على المتجر: %2$s</string>
+    <string name="share_app_text">تطبيق %1$s على المتجر: %2$s</string>
+    <string name="register_consent_required">يجب الموافقة على الشروط وبيان الخصوصية قبل إنشاء الحساب.</string>
+    <string name="register_app_type_web">تطبيقات ويب</string>
+    <string name="register_app_type_android">أندرويد قياسي</string>
+    <string name="register_app_type_other">أخرى</string>
+    <string name="privacy_public_preview">هذه البيانات ستظهر للزوار في صفحة معلومات صاحب الصفحة:</string>
+    <string name="edit_profile_privacy_toggle">إظهار بياناتي الشخصية للزوار (العنوان والسن والنوع)</string>
+    <string name="edit_profile_privacy_hint">مخفية افتراضيًا. البريد ووسائل التواصل تظهر دائمًا لأنك سجّلتها للنشر.</string>
+    <string name="update_pending_notice">تم إرسال التحديث للمراجعة. تطبيقك يظل ظاهرًا في المتجر بنسخته الحالية حتى الموافقة.</string>
+    <string name="app_versions_title">سجل الإصدارات</string>
+    <string name="app_versions_empty">لا توجد إصدارات مسجّلة بعد.</string>
+    <string name="app_version_line">الإصدار %1$s (%2$d)</string>
+    <string name="app_version_rejected_reason">سبب الرفض: %1$s</string>
+</resources>
