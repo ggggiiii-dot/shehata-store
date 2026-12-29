@@ -25,9 +25,6 @@ class ApkUploader(
     private val sessionProvider: () -> Session?
 ) {
 
-    /** نتيجة الرفع: رابط التحميل المباشر والحجم والبصمة كما حسبها الخادم. */
-    data class UploadedApk(val url: String, val sizeBytes: Long, val sha256: String)
-
     // الرفع قد يطول: بلا سقف زمني إجمالي، ومهلة كتابة واسعة.
     private val uploadClient = httpClient.newBuilder()
         .callTimeout(0, TimeUnit.SECONDS)

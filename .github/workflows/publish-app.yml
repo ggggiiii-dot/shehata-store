@@ -165,3 +165,11 @@ jobs:
           git add -A
           git commit -qm "نشر: تحديث فهرس المتجر"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      # بعد نجاح النشر: حذف الـrelease المؤقت الذي رفعه التطبيق عبر دالة upload-apk.
+      - name: Clean up staging release
+        if: always()
+        run: |
+          set -euo pipefail
+          TAG="staging-${PACKAGE}-v${VERSION_CODE}"
+          gh release delete "$TAG" --yes --cleanup-tag || true
