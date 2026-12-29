@@ -21,13 +21,21 @@ def main() -> int:
         print("app has no apk_path", file=sys.stderr)
         return 1
 
-    url = os.environ["SUPABASE_URL"].rstrip("/")
-    key = os.environ["SUPABASE_SERVICE_KEY"]
-    # الوصول للمخزن الخاص يتم عبر Storage API بمفتاح الخدمة
-    request = urllib.request.Request(
-        f"{url}/storage/v1/object/apk-staging/{apk_path}",
-        headers={"apikey": key, "Authorization": f"Bearer {key}"},
-    )
+    if apk_path.startswith("http"):
+        # المسار الأساسي: الملف مرفوع كـasset على GitHub Releases من دالة upload-apk.
+        token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+        headers = {"Accept": "application/octet-stream"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        request = urllib.request.Request(apk_path, headers=headers)
+    else:
+        # مسار قديم (مخزن apk-staging) — يبقى للتوافق فقط.
+        url = os.environ["SUPABASE_URL"].rstrip("/")
+        key = os.environ["SUPABASE_SERVICE_KEY"]
+        request = urllib.request.Request(
+            f"{url}/storage/v1/object/apk-staging/{apk_path}",
+            headers={"apikey": key, "Authorization": f"Bearer {key}"},
+        )
     file_name = f"{app['package_name']}_{app['version_code']}.apk"
     destination = target_dir / file_name
     with urllib.request.urlopen(request, timeout=600) as response:

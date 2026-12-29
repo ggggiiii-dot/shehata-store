@@ -65,7 +65,7 @@
     <string name="password_strength_4">قوية جدًا</string>
     <string name="password_strength_label">قوة كلمة المرور: %1$s</string>
     <string name="error_version_must_increase">رقم الإصدار الجديد يجب أن يكون أكبر من رقم الإصدار المنشور حاليًا.</string>
-    <string name="error_apk_too_large">حجم ملف APK أكبر من الحد المسموح في المتجر.</string>
+    <string name="error_apk_too_large">الملف أكبر من الحد المسموح، الحد 45 ميجا.</string>
     <string name="error_app_not_found">التطبيق غير موجود، أو ليس لديك صلاحية عليه.</string>
     <string name="error_report_reason_required">اختر سبب الإبلاغ أولًا.</string>
     <string name="error_rating_range">التقييم يجب أن يكون من 1 إلى 10.</string>

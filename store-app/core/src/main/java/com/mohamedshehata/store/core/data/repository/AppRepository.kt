@@ -6,6 +6,7 @@ import com.mohamedshehata.store.core.data.model.StoreApp
 import com.mohamedshehata.store.core.data.remote.ApiClient
 import com.mohamedshehata.store.core.data.remote.AppInsert
 import com.mohamedshehata.store.core.data.remote.AppScreenshotInsert
+import com.mohamedshehata.store.core.data.remote.ApkUploader
 import com.mohamedshehata.store.core.data.remote.AppUpdate
 import com.mohamedshehata.store.core.data.remote.DownloadInsert
 import com.mohamedshehata.store.core.data.remote.StorageUploader
@@ -26,6 +27,7 @@ class AppRepository(
     private val api: ApiClient,
     private val auth: AuthRepository,
     private val storage: StorageUploader,
+    private val apkUploader: ApkUploader,
     private val sessionManager: SessionManager
 ) {
 
@@ -123,15 +125,17 @@ class AppRepository(
         onProgress(UploadProgress(UploadStage.HASHING, 0))
         val sha = sha256(apk)
 
-        val apkPath = "$developerId/${draft.packageName}-${draft.versionCode}.apk"
-        val apkUpload = storage.upload(
-            bucket = BUCKET_APK_STAGING,
-            path = apkPath,
+        // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
+        val apkUpload = apkUploader.upload(
+            packageName = draft.packageName,
+            versionCode = draft.versionCode,
+            versionName = draft.versionName,
             file = apk,
-            contentType = "application/vnd.android.package-archive",
             onProgress = { onProgress(UploadProgress(UploadStage.UPLOADING_APK, it)) }
         )
         if (apkUpload is AppResult.Failure) return apkUpload
+        val uploaded = (apkUpload as AppResult.Success).data
+        val apkPath = uploaded.url
 
         val iconUrl = uploadIcon(developerId, icon, onProgress) ?: ""
         onProgress(UploadProgress(UploadStage.SAVING, 95))
@@ -154,8 +158,8 @@ class AppRepository(
             versionCode = draft.versionCode,
             versionName = draft.versionName,
             apkPath = apkPath,
-            apkSha256 = sha,
-            apkSizeBytes = draft.apkSizeBytes,
+            apkSha256 = uploaded.sha256.ifBlank { sha },
+            apkSizeBytes = uploaded.sizeBytes,
             changelog = draft.changelog.trim()
         )
         val result = safeApiCall { api.appsApi.create(insert) }
@@ -202,15 +206,17 @@ class AppRepository(
 
         onProgress(UploadProgress(UploadStage.HASHING, 0))
         val sha = sha256(apk)
-        val apkPath = "$developerId/${draft.packageName}-${draft.versionCode}.apk"
-        val apkUpload = storage.upload(
-            bucket = BUCKET_APK_STAGING,
-            path = apkPath,
+        // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
+        val apkUpload = apkUploader.upload(
+            packageName = draft.packageName,
+            versionCode = draft.versionCode,
+            versionName = draft.versionName,
             file = apk,
-            contentType = "application/vnd.android.package-archive",
             onProgress = { onProgress(UploadProgress(UploadStage.UPLOADING_APK, it)) }
         )
         if (apkUpload is AppResult.Failure) return apkUpload
+        val uploaded = (apkUpload as AppResult.Success).data
+        val apkPath = uploaded.url
 
         // الأيقونة لا تتغير مع كل إصدار؛ تُعدّل من بيانات التطبيق فقط (مذكور في README).
         onProgress(UploadProgress(UploadStage.SAVING, 90))
@@ -222,8 +228,8 @@ class AppRepository(
                     versionCode = draft.versionCode,
                     versionName = draft.versionName,
                     apkPath = apkPath,
-                    apkSha256 = sha,
-                    apkSizeBytes = draft.apkSizeBytes,
+                    apkSha256 = uploaded.sha256.ifBlank { sha },
+                    apkSizeBytes = uploaded.sizeBytes,
                     changelog = draft.changelog.trim()
                 )
             )
