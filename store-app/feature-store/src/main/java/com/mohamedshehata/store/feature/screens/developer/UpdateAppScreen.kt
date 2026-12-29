@@ -141,6 +141,7 @@ fun UpdateAppScreen(
                 }
                 AppTextField(
                     label = stringResource(R.string.upload_changelog),
+                    helperText = stringResource(R.string.hint_changelog),
                     value = state.draft.changelog,
                     onValueChange = viewModel::onChangelogChange,
                     singleLine = false,

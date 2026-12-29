@@ -11,7 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mohamedshehata.store.core.R
@@ -28,7 +30,10 @@ fun LoadingView(modifier: Modifier = Modifier, message: String? = null) {
         modifier = modifier
             .fillMaxWidth()
             .padding(24.dp)
-            .semantics { contentDescription = message ?: loading },
+            .semantics {
+                contentDescription = message ?: loading
+                liveRegion = LiveRegionMode.Polite
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -43,15 +48,17 @@ fun ErrorView(
     modifier: Modifier = Modifier,
     onRetry: (() -> Unit)? = null
 ) {
+    val message = errorMessage(error)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(24.dp),
+            .padding(24.dp)
+            .semantics { liveRegion = LiveRegionMode.Assertive },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = errorMessage(error),
+            text = message,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error
         )

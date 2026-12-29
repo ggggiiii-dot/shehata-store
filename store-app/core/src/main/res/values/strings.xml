@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ============ نصوص عامة مشتركة بين تطبيق المتجر وتطبيق الإدارة ============ -->
-    <string name="common_ok">حسنًا</string>
+    <string name="common_ok">موافق</string>
     <string name="common_cancel">إلغاء</string>
     <string name="common_back">رجوع</string>
     <string name="common_next">التالي</string>
@@ -75,4 +75,31 @@
     <string name="notification_channel_updates_description">إشعار عند صدور تحديث لتطبيق من صفحة تتابعها</string>
     <string name="install_permission_button">السماح بالتثبيت من الإعدادات</string>
     <string name="error_review_already_exists">لقد قيّمت هذا التطبيق بالفعل. التقييم واحد لكل مستخدم.</string>
+
+    <!-- تلميحات الحقول: تظهر داخل الحقل قبل الكتابة وتُقرأ لقارئ الشاشة -->
+    <string name="hint_email">مثال: name@example.com</string>
+    <string name="hint_password">8 أحرف على الأقل، وتشمل حرفًا كبيرًا وصغيرًا ورقمًا ورمزًا</string>
+    <string name="hint_phone">أرقام فقط، مع مفتاح الدولة عند الحاجة</string>
+    <string name="hint_address">المحافظة والمدينة والشارع</string>
+    <string name="hint_age">من 1 إلى 120</string>
+    <string name="hint_whatsapp">رقم واتساب للتواصل</string>
+    <string name="hint_telegram">معرّف تيليجرام أو رقم الهاتف</string>
+    <string name="hint_url">مثال: https://example.com</string>
+    <string name="hint_name_ar">الاسم كما يُعرض للزوار</string>
+    <string name="hint_name_en">الاسم بالإنجليزية</string>
+    <string name="hint_page_name">اسم يظهر أعلى صفحتك</string>
+    <string name="hint_user_id">المعرّف الفريد للمستخدم</string>
+    <string name="hint_label">ملاحظة تساعدك على التذكّر</string>
+    <string name="hint_short_desc">سطر واحد يصف التطبيق</string>
+    <string name="hint_long_desc">وصف مفصّل يظهر في صفحة التطبيق</string>
+    <string name="hint_permissions">كل إذن في سطر مستقل</string>
+    <string name="hint_tags">كل وسم في سطر مستقل</string>
+    <string name="hint_changelog">ما تغيّر في هذا الإصدار</string>
+    <string name="hint_age_range">بين 1 و120</string>
+    <string name="hint_details">اذكر ما يساعد الإدارة على فهم الإبلاغ</string>
+    <string name="hint_review_notes">رأيك في التطبيق</string>
+    <string name="hint_search">الاسم أو اسم المستخدم</string>
+    <string name="hint_reject_reason">سبب واضح يظهر للمطوّر</string>
+    <string name="hint_language">مثال: Kotlin أو Java أو Dart</string>
+    <string name="hint_extra">أي معلومة إضافية مفيدة</string>
 </resources>

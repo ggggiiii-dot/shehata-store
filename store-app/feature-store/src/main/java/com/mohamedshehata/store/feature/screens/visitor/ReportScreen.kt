@@ -73,6 +73,7 @@ fun ReportScreen(
             }
             AppTextField(
                 label = stringResource(R.string.report_details_label),
+                helperText = stringResource(R.string.hint_details),
                 value = state.details,
                 onValueChange = viewModel::onDetailsChange,
                 singleLine = false,

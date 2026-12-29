@@ -153,6 +153,7 @@ fun EditProfileScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_website),
+                helperText = stringResource(R.string.hint_url),
                 value = state.website,
                 onValueChange = { value -> viewModel.update { it.copy(website = value) } },
                 keyboardType = KeyboardType.Uri,

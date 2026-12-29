@@ -63,6 +63,7 @@ fun ReviewScreen(
             )
             AppTextField(
                 label = stringResource(R.string.review_notes_label),
+                helperText = stringResource(R.string.hint_review_notes),
                 value = state.notes,
                 onValueChange = viewModel::onNotesChange,
                 singleLine = false,

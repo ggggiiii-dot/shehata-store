@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ===================== شاشة البداية ===================== -->
-    <string name="role_title">انت داخل هنا ليه؟</string>
+    <string name="role_title">ما الغرض من الدخول؟</string>
     <string name="role_visitor">زائر</string>
-    <string name="role_visitor_description">تصفّح المتجر بلا تسجيل أو كلمة مرور</string>
-    <string name="role_developer">مطور</string>
-    <string name="role_developer_description">تسجيل جديد أو دخول لحساب مطوّر</string>
+    <string name="role_visitor_description">تصفّح المتجر دون تسجيل أو كلمة مرور</string>
+    <string name="role_developer">مطوّر</string>
+    <string name="role_developer_description">تسجيل جديد أو دخول إلى حساب مطوّر</string>
 
     <!-- ===================== الدخول والتسجيل ===================== -->
     <string name="login_title">دخول المطوّر</string>
@@ -29,13 +29,13 @@
     <string name="register_programming_language">لغة البرمجة</string>
     <string name="register_app_types">نوع التطبيقات</string>
     <string name="register_app_types_helper">اختر نوعًا واحدًا على الأقل: ويب، أندرويد قياسي، أخرى.</string>
-    <string name="register_contact_email">إيميل للتواصل</string>
+    <string name="register_contact_email">بريد إلكتروني للتواصل</string>
     <string name="register_contact_email_helper">هذا البريد يُعرض للزوار، وهو أيضًا بريد الدخول.</string>
     <string name="register_whatsapp">واتساب</string>
     <string name="register_telegram">تيليجرام</string>
     <string name="register_contact_phone">هاتف للتواصل</string>
     <string name="register_website">رابط الموقع</string>
-    <string name="register_extra">بيانات إضافية مفيدة</string>
+    <string name="register_extra">بيانات إضافية</string>
     <string name="register_next">التالي</string>
     <string name="page_name_title">اسم صفحة تطبيقاتك</string>
     <string name="page_name_field">اسم الصفحة</string>
@@ -52,10 +52,10 @@
     <string name="register_success">تم إنشاء الحساب بنجاح</string>
 
     <!-- ===================== صفحات المطورين ===================== -->
-    <string name="developers_title">صفحات المطورين</string>
+    <string name="developers_title">صفحات المطوّرين</string>
     <string name="developers_search_hint">ابحث بالاسم أو باسم المستخدم</string>
     <string name="developers_empty">لا توجد صفحات مطوّرين مطابقة.</string>
-    <string name="developer_page_title">صفحة المطور</string>
+    <string name="developer_page_title">صفحة المطوّر</string>
     <string name="developer_info_button">معلومات حول صاحب الصفحة</string>
     <string name="developer_info_title">معلومات صاحب الصفحة</string>
     <string name="developer_apps_title">تطبيقات هذه الصفحة</string>
@@ -69,7 +69,7 @@
     <string name="developer_label_age">العمر</string>
     <string name="developer_label_gender">الجنس</string>
     <string name="developer_label_address">الموقع</string>
-    <string name="developer_label_contact_email">إيميل التواصل</string>
+    <string name="developer_label_contact_email">البريد الإلكتروني للتواصل</string>
     <string name="developer_label_whatsapp">واتساب</string>
     <string name="developer_label_telegram">تيليجرام</string>
     <string name="developer_label_phone">هاتف التواصل</string>
@@ -86,7 +86,7 @@
     <string name="app_installing">جارٍ التثبيت…</string>
     <string name="app_download_done">اكتمل التنزيل</string>
     <string name="app_installed">تم التثبيت</string>
-    <string name="app_download_failed">فشل التنزيل. أعد المحاولة.</string>
+    <string name="app_download_failed">تعذّر التنزيل. أعد المحاولة.</string>
     <string name="app_size">الحجم: %1$s</string>
     <string name="app_downloads">عدد التنزيلات: %1$d</string>
     <string name="app_rating">التقييم: %1$s من 10 (%2$d تقييم)</string>
@@ -138,7 +138,7 @@
 
     <!-- ===================== لوحة المطوّر ===================== -->
     <string name="dashboard_title">لوحة المطوّر</string>
-    <string name="dashboard_hello">أهلًا، %1$s</string>
+    <string name="dashboard_hello">مرحبًا، %1$s</string>
     <string name="dashboard_stats_title">إحصائيات صفحتك</string>
     <string name="dashboard_followers">المتابعون: %1$d</string>
     <string name="dashboard_apps">التطبيقات: %1$d</string>
@@ -153,8 +153,8 @@
     <string name="dashboard_notifications">إشعارات التحديثات</string>
     <string name="dashboard_blocked">المستخدمون المحظورون</string>
     <string name="dashboard_invitations">دعوات الصفحة</string>
-    <string name="dashboard_browse_developers">تصفح صفحات المطورين الآخرين</string>
-    <string name="dashboard_browse_hint">يفتح وضع الزائر: تتفرّج على الصفحات كما يراها أي زائر.</string>
+    <string name="dashboard_browse_developers">تصفح صفحات المطوّرين الآخرين</string>
+    <string name="dashboard_browse_hint">يفتح وضع الزائر: تصفّح الصفحات كما يراها الزائر.</string>
     <string name="dashboard_logout">تسجيل الخروج</string>
     <string name="dashboard_share_page">مشاركة رابط صفحتي</string>
 
@@ -185,13 +185,13 @@
     <!-- ===================== رفع تطبيق ===================== -->
     <string name="upload_title">رفع تطبيق جديد</string>
     <string name="upload_pick_apk">اختيار ملف APK من الجهاز</string>
-    <string name="upload_no_apk">لم يُختَر ملف بعد</string>
+    <string name="upload_no_apk">لم يُختَر أي ملف بعد</string>
     <string name="upload_apk_info">اسم الحزمة: %1$s
 رقم الإصدار: %2$d
 اسم الإصدار: %3$s
 الحجم: %4$s</string>
     <string name="upload_pick_icon">اختيار أيقونة (اختياري)</string>
-    <string name="upload_pick_screenshots">اختيار لقطات شاشة (اختياري، يمكن تخطيها)</string>
+    <string name="upload_pick_screenshots">اختيار لقطات شاشة (اختياري)</string>
     <string name="upload_screenshots_count">اللقطات المختارة: %1$d</string>
     <string name="upload_name_ar">اسم التطبيق داخل المتجر (عربي)</string>
     <string name="upload_name_en">اسم التطبيق داخل المتجر (إنجليزي)</string>
@@ -235,7 +235,7 @@
     <!-- ===================== الحظر والدعوات ===================== -->
     <string name="blocked_title">المستخدمون المحظورون</string>
     <string name="blocked_empty">لا يوجد مستخدمون محظورون من صفحتك.</string>
-    <string name="blocked_add">حظر مستخدم بالمعرّف</string>
+    <string name="blocked_add">حظر مستخدم بواسطة المعرّف</string>
     <string name="blocked_user_id_label">معرّف المستخدم</string>
     <string name="blocked_label_label">اسم أو ملاحظة للتعريف</string>
     <string name="blocked_added">تم الحظر</string>
@@ -278,6 +278,18 @@
     <string name="blocked_from_review">حظر صاحب هذا التقييم</string>
     <string name="blocked_from_review_confirm">لن يستطيع تقييم تطبيقاتك أو متابعة صفحتك. يمكنك إلغاء الحظر من شاشة المحظورين.</string>
     <string name="blocked_user_id_value">معرّف المستخدم: %1$s</string>
-    <string name="upload_reading_file">جارٍ قراءة الملف، انتظر…</string>
+    <string name="upload_reading_file">جارٍ قراءة الملف، يُرجى الانتظار…</string>
     <string name="upload_read_failed">تعذّرت قراءة الملف. تأكد من وجود مساحة كافية.</string>
+    <string name="hint_address">المحافظة والمدينة والشارع</string>
+    <string name="hint_changelog">ما تغيّر في هذا الإصدار</string>
+    <string name="hint_details">اذكر ما يساعد الإدارة على فهم الإبلاغ</string>
+    <string name="hint_extra">أي معلومة إضافية مفيدة</string>
+    <string name="hint_label">ملاحظة تساعدك على التذكّر</string>
+    <string name="hint_password">8 أحرف على الأقل، وتشمل حرفًا كبيرًا وصغيرًا ورقمًا ورمزًا</string>
+    <string name="hint_phone">أرقام فقط، مع مفتاح الدولة عند الحاجة</string>
+    <string name="hint_review_notes">رأيك في التطبيق</string>
+    <string name="hint_telegram">معرّف تيليجرام أو رقم الهاتف</string>
+    <string name="hint_url">مثال: https://example.com</string>
+    <string name="hint_user_id">المعرّف الفريد للمستخدم</string>
+    <string name="hint_whatsapp">رقم واتساب للتواصل</string>
 </resources>

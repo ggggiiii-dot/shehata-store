@@ -110,6 +110,7 @@ fun RegisterScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_address),
+                helperText = stringResource(R.string.hint_address),
                 value = draft.address,
                 onValueChange = { value -> viewModel.update { it.copy(address = value) } },
                 singleLine = false,
@@ -200,6 +201,7 @@ fun RegisterScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_whatsapp),
+                helperText = stringResource(R.string.hint_whatsapp),
                 value = draft.whatsapp,
                 onValueChange = { value -> viewModel.update { it.copy(whatsapp = value) } },
                 keyboardType = KeyboardType.Phone,
@@ -207,12 +209,14 @@ fun RegisterScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_telegram),
+                helperText = stringResource(R.string.hint_telegram),
                 value = draft.telegram,
                 onValueChange = { value -> viewModel.update { it.copy(telegram = value) } },
                 optional = true
             )
             AppTextField(
                 label = stringResource(R.string.register_contact_phone),
+                helperText = stringResource(R.string.hint_phone),
                 value = draft.contactPhone,
                 onValueChange = { value -> viewModel.update { it.copy(contactPhone = value) } },
                 keyboardType = KeyboardType.Phone,
@@ -220,6 +224,7 @@ fun RegisterScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_website),
+                helperText = stringResource(R.string.hint_url),
                 value = draft.website,
                 onValueChange = { value -> viewModel.update { it.copy(website = value) } },
                 keyboardType = KeyboardType.Uri,
@@ -229,6 +234,7 @@ fun RegisterScreen(
             )
             AppTextField(
                 label = stringResource(R.string.register_extra),
+                helperText = stringResource(R.string.hint_extra),
                 value = draft.extraNotes,
                 onValueChange = { value -> viewModel.update { it.copy(extraNotes = value) } },
                 singleLine = false,

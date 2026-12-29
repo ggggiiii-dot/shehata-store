@@ -56,11 +56,13 @@ fun BlockedUsersScreen(
             )
             AppTextField(
                 label = stringResource(R.string.blocked_user_id_label),
+                helperText = stringResource(R.string.hint_user_id),
                 value = state.userId,
                 onValueChange = viewModel::onUserIdChange
             )
             AppTextField(
                 label = stringResource(R.string.blocked_label_label),
+                helperText = stringResource(R.string.hint_label),
                 value = state.label,
                 onValueChange = viewModel::onLabelChange,
                 optional = true

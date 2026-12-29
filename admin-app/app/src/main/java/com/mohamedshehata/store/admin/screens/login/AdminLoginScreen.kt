@@ -44,12 +44,14 @@ fun AdminLoginScreen(
             Text(text = stringResource(R.string.admin_login_hint), style = MaterialTheme.typography.bodyLarge)
             AppTextField(
                 label = stringResource(com.mohamedshehata.store.feature.R.string.login_email),
+                helperText = stringResource(R.string.hint_email),
                 value = state.email,
                 onValueChange = viewModel::onEmailChange,
                 keyboardType = KeyboardType.Email
             )
             AppTextField(
                 label = stringResource(com.mohamedshehata.store.feature.R.string.login_password),
+                helperText = stringResource(R.string.hint_password),
                 value = state.password,
                 onValueChange = viewModel::onPasswordChange,
                 keyboardType = KeyboardType.Password,

@@ -224,6 +224,7 @@ fun UploadAppScreen(
             )
             AppTextField(
                 label = stringResource(R.string.upload_changelog),
+                helperText = stringResource(R.string.hint_changelog),
                 value = draft.changelog,
                 onValueChange = { value -> viewModel.update { it.copy(draft = it.draft.copy(changelog = value)) } },
                 singleLine = false,

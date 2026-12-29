@@ -49,6 +49,7 @@ fun AdminDevelopersScreen(
         ) {
             AppTextField(
                 label = stringResource(R.string.admin_developers_search),
+                helperText = stringResource(R.string.hint_search),
                 value = state.query,
                 onValueChange = viewModel::onQueryChange
             )

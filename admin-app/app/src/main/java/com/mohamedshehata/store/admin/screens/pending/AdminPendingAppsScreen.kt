@@ -192,6 +192,7 @@ fun AdminPendingAppsScreen(
                     Text(state.appNames[version.appId] ?: version.appId)
                     AppTextField(
                         label = stringResource(R.string.admin_reject_reason),
+                        helperText = stringResource(R.string.hint_reject_reason),
                         value = rejectVersionReason,
                         onValueChange = { rejectVersionReason = it },
                         singleLine = false
@@ -225,6 +226,7 @@ fun AdminPendingAppsScreen(
                     Text(app.displayName)
                     AppTextField(
                         label = stringResource(R.string.admin_reject_reason),
+                        helperText = stringResource(R.string.hint_reject_reason),
                         value = rejectReason,
                         onValueChange = { rejectReason = it },
                         singleLine = false
