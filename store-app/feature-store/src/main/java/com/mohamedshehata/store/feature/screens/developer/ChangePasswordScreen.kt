@@ -48,7 +48,6 @@ fun ChangePasswordScreen(
         ) {
             AppTextField(
                 label = stringResource(R.string.change_password_new),
-                helperText = stringResource(R.string.hint_password),
                 value = state.newPassword,
                 onValueChange = viewModel::onNewPasswordChange,
                 keyboardType = KeyboardType.Password,
