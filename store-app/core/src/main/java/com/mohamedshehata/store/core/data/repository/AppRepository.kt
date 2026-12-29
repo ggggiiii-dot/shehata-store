@@ -159,7 +159,7 @@ class AppRepository(
             versionName = draft.versionName,
             apkPath = apkPath,
             apkSha256 = uploaded.sha256.ifBlank { sha },
-            apkSizeBytes = uploaded.sizeBytes,
+            apkSizeBytes = uploaded.sizeBytes.toInt(),
             changelog = draft.changelog.trim()
         )
         val result = safeApiCall { api.appsApi.create(insert) }
@@ -229,7 +229,7 @@ class AppRepository(
                     versionName = draft.versionName,
                     apkPath = apkPath,
                     apkSha256 = uploaded.sha256.ifBlank { sha },
-                    apkSizeBytes = uploaded.sizeBytes,
+                    apkSizeBytes = uploaded.sizeBytes.toInt(),
                     changelog = draft.changelog.trim()
                 )
             )
