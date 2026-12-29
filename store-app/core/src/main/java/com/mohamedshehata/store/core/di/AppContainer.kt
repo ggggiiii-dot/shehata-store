@@ -4,6 +4,7 @@ import android.content.Context
 import com.mohamedshehata.store.core.BuildConfig
 import com.mohamedshehata.store.core.data.remote.ApiClient
 import com.mohamedshehata.store.core.data.remote.ApkUploader
+import com.mohamedshehata.store.core.data.remote.ChunkedApkUploader
 import com.mohamedshehata.store.core.data.remote.StorageUploader
 import com.mohamedshehata.store.core.data.repository.AppRepository
 import com.mohamedshehata.store.core.data.repository.AuthRepository
@@ -47,7 +48,8 @@ class AppContainer(context: Context) {
     val authRepository = AuthRepository(apiClient, sessionManager)
     val profileRepository = ProfileRepository(apiClient, authRepository, storageUploader, sessionManager)
     val apkUploader = ApkUploader(apiClient.httpClient) { sessionManager.cached() }
-    val appRepository = AppRepository(apiClient, authRepository, storageUploader, apkUploader, sessionManager)
+    val chunkedUploader = ChunkedApkUploader(apiClient.httpClient) { sessionManager.cached() }
+    val appRepository = AppRepository(apiClient, authRepository, storageUploader, apkUploader, chunkedUploader, sessionManager)
     val reviewRepository = ReviewRepository(apiClient, authRepository, sessionManager)
     val followRepository = FollowRepository(apiClient, authRepository, sessionManager)
     val reportRepository = ReportRepository(apiClient, authRepository, sessionManager)
