@@ -20,12 +20,12 @@ Name: {name}
 Summary: {summary}
 Description: |
 {description}
-RepoType: bin
-Binaries: {binary_url}
 """
 
 def indent(text: str, spaces: int = 2) -> str:
     pad = " " * spaces
+    # رموز التحكم تُفسد ملف YAML فيتوقف النشر كله
+    text = "".join(c for c in text if c.isprintable() or c in "\n\r")
     return "\n".join(pad + line for line in text.strip().splitlines())
 
 def main() -> int:
@@ -49,7 +49,6 @@ def main() -> int:
         name=q(app.get("store_name_en") or app.get("store_name_ar") or app["package_name"]),
         summary=q((app.get("short_description") or "").replace("\n", " ")),
         description=indent(app.get("long_description") or ""),
-        binary_url=binary_url,
     )
 
     target = metadata_dir / f"{app['package_name']}.yml"

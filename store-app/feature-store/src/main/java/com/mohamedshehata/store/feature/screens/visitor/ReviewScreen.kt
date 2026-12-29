@@ -1,5 +1,7 @@
 package com.mohamedshehata.store.feature.screens.visitor
 
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,8 +40,13 @@ fun ReviewScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
+    val doneMessage = stringResource(R.string.review_sent)
+    val doneContext = LocalContext.current
     LaunchedEffect(state.isSent) {
-        if (state.isSent) onSent()
+        if (state.isSent) {
+            Toast.makeText(doneContext, doneMessage, Toast.LENGTH_LONG).show()
+            onSent()
+        }
     }
 
     StoreScreen(title = stringResource(R.string.review_title), onBack = onBack) { padding: PaddingValues ->

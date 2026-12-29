@@ -1,5 +1,6 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import com.mohamedshehata.store.core.ui.common.ProgressStatus
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -63,7 +64,14 @@ fun UploadAppScreen(
     var isReading by remember { mutableStateOf(false) }
     val draft = state.draft
 
-    LaunchedEffect(state.isDone) { if (state.isDone) onDone() }
+    val doneMessage = stringResource(R.string.upload_sent)
+    val doneContext = LocalContext.current
+    LaunchedEffect(state.isDone) {
+        if (state.isDone) {
+            Toast.makeText(doneContext, doneMessage, Toast.LENGTH_LONG).show()
+            onDone()
+        }
+    }
 
     val apkPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -242,8 +250,14 @@ fun UploadAppScreen(
                     UploadStage.SAVING -> stringResource(R.string.upload_progress_saving)
                     UploadStage.DONE -> stringResource(R.string.upload_sent)
                 }
-                Text(text = message, style = MaterialTheme.typography.bodyLarge)
-                LinearProgressIndicator(progress = { progress.percent / 100f }, modifier = Modifier.fillMaxWidth())
+                val step = progress.percent / 25 * 25
+                val announced = when (progress.stage) {
+                    UploadStage.UPLOADING_APK -> stringResource(R.string.upload_progress_apk, step)
+                    UploadStage.UPLOADING_ICON -> stringResource(R.string.upload_progress_icon, step)
+                    UploadStage.UPLOADING_SCREENSHOTS -> stringResource(R.string.upload_progress_screenshots, step)
+                    else -> message
+                }
+                ProgressStatus(message, progress.percent, announced)
             }
 
             if (isReading) LoadingView(message = stringResource(R.string.upload_reading_file))

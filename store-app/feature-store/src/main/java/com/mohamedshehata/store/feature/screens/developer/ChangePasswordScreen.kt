@@ -1,5 +1,10 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,11 +42,13 @@ fun ChangePasswordScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             AppTextField(
                 label = stringResource(R.string.change_password_new),
+                helperText = stringResource(R.string.hint_password),
                 value = state.newPassword,
                 onValueChange = viewModel::onNewPasswordChange,
                 keyboardType = KeyboardType.Password,
@@ -53,7 +60,6 @@ fun ChangePasswordScreen(
             )
             AppTextField(
                 label = stringResource(R.string.change_password_confirm),
-                helperText = stringResource(R.string.hint_password),
                 value = state.confirmPassword,
                 onValueChange = viewModel::onConfirmPasswordChange,
                 keyboardType = KeyboardType.Password,
@@ -63,6 +69,7 @@ fun ChangePasswordScreen(
             if (state.isDone) {
                 Text(
                     text = stringResource(R.string.change_password_done),
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.bodyLarge
                 )

@@ -42,7 +42,6 @@ fun AppTextField(
 ) {
     val optionalMark = stringResource(R.string.common_optional)
     val labelText = if (optional) "$label ($optionalMark)" else label
-    val hint = placeholder ?: helperText
 
     OutlinedTextField(
         value = value,
@@ -52,7 +51,7 @@ fun AppTextField(
         isError = isError,
         singleLine = singleLine,
         maxLines = maxLines,
-        visualTransformation = if (isPassword) PasswordTransformation() else VisualTransformation.None,
+        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         label = {
             Text(
@@ -61,9 +60,9 @@ fun AppTextField(
             )
         },
         placeholder = {
-            if (!hint.isNullOrBlank()) {
+            if (!placeholder.isNullOrBlank()) {
                 Text(
-                    text = hint,
+                    text = placeholder,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -85,6 +84,3 @@ fun AppTextField(
         }
     )
 }
-
-@Composable
-private fun PasswordTransformation(): VisualTransformation = PasswordVisualTransformation()

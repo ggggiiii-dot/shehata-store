@@ -442,7 +442,7 @@ from public.profiles;
 
 ## 17. ما يجب أن يعمله محمد في Supabase بنفسه
 
-1. تشغيل ملفات `backend/supabase/migrations` كلها بالترتيب من 0001 إلى 0009 (ما لم يُشغَّل منها).
+1. تشغيل ملفات `backend/supabase/migrations` كلها بالترتيب من 0001 إلى 0010 (ما لم يُشغَّل منها).
 2. إنشاء حساب مطوّر عادي من التطبيق، ثم ترقيته:
    `update public.profiles set role = 'admin' where username = 'اسم_المستخدم';`
 3. التحقق من أن Anonymous sign-ins مفعّل (مفعّل بالفعل).

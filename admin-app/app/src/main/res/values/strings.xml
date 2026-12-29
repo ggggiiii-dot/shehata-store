@@ -74,4 +74,7 @@
     <string name="hint_password">8 أحرف على الأقل، وتشمل حرفًا كبيرًا وصغيرًا ورقمًا ورمزًا</string>
     <string name="hint_reject_reason">سبب واضح يظهر للمطوّر</string>
     <string name="hint_search">الاسم أو اسم المستخدم</string>
+    <string name="admin_login_id_label">المعرّف</string>
+    <string name="admin_login_id_hint">الرقم التعريفي للدخول</string>
+    <string name="admin_login_submit">دخول</string>
 </resources>

@@ -59,7 +59,6 @@ fun LoginScreen(
             )
             AppTextField(
                 label = stringResource(R.string.login_password),
-                helperText = stringResource(R.string.hint_password),
                 value = state.password,
                 onValueChange = viewModel::onPasswordChange,
                 keyboardType = KeyboardType.Password,

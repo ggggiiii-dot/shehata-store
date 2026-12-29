@@ -1,5 +1,8 @@
 package com.mohamedshehata.store.feature.screens.visitor
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import com.mohamedshehata.store.core.ui.common.ProgressStatus
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -234,18 +237,18 @@ private fun InstallBlock(
                 }
             }
             DownloadState.Status.RUNNING, DownloadState.Status.PAUSED -> {
-                Text(
+                ProgressStatus(
                     text = stringResource(R.string.app_downloading, download.percent),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.semantics { contentDescription = "جارٍ التنزيل ${download.percent} بالمئة" }
-                )
-                LinearProgressIndicator(
-                    progress = { download.percent / 100f },
-                    modifier = Modifier.fillMaxWidth()
+                    percent = download.percent,
+                    announcement = stringResource(R.string.app_downloading, download.percent / 25 * 25)
                 )
             }
             DownloadState.Status.SUCCESSFUL -> {
-                Text(text = stringResource(R.string.app_download_done), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = stringResource(R.string.app_download_done),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                )
                 PrimaryButton(
                     text = stringResource(R.string.app_install),
                     onClick = viewModel::installDownloaded

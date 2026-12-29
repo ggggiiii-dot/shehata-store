@@ -44,7 +44,7 @@
     <string name="error_email_taken">هذا البريد مسجّل بالفعل.</string>
     <string name="error_email_invalid">البريد الإلكتروني غير صالح.</string>
     <string name="error_password_weak">كلمة المرور ضعيفة: 8 أحرف على الأقل، وحرف كبير وصغير ورقم ورمز.</string>
-    <string name="error_wrong_credentials">البريد أو كلمة المرور غير صحيحة.</string>
+    <string name="error_wrong_credentials">بيانات الدخول غير صحيحة.</string>
     <string name="error_rate_limited">محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد المحاولة.</string>
     <string name="error_upload_failed">تعذّر رفع الملف. تحقّق من الاتصال وحجم الملف ثم أعد المحاولة.</string>
     <string name="error_file_too_large">حجم الملف أكبر من الحد المسموح.</string>

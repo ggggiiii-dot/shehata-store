@@ -15,34 +15,13 @@ from pathlib import Path
 MAX_PAGES_BYTES = 95 * 1024 * 1024
 DRY_RUN = False
 
-# ملفات نُديرها نحن فقط. أي ملف مش مسجّل هنا لا يُلمس أبدًا.
-MANIFEST = ".managed-apks.json"
-# تطبيقات المتجر نفسه لا تُحذف من الفهرس مهما كان حال الجداول.
-PROTECTED_PREFIXES = ("com.mohamedshehata.",)
-
-
-def load_manifest(root: Path) -> set:
-    path = root / MANIFEST
-    if not path.exists():
-        return set()
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return set(data) if isinstance(data, list) else set()
-    except Exception:
-        return set()
-
-
-def save_manifest(root: Path, names: set) -> None:
-    (root / MANIFEST).write_text(
-        json.dumps(sorted(names), ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-
-def is_protected(name: str) -> bool:
-    return any(name.startswith(prefix) for prefix in PROTECTED_PREFIXES)
+# لا نلمس إلا ملفات حزم تعرفها قاعدة البيانات، ولا نلمس تطبيقي المتجر أبدًا.
+PROTECTED_PACKAGES = {"com.mohamedshehata.store", "com.mohamedshehata.storeadmin"}
 
 
 def api(path, method="GET"):
+    if DRY_RUN and method != "GET":
+        return []
     url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_SERVICE_KEY"]
     request = urllib.request.Request(
@@ -74,29 +53,20 @@ def main():
 
     apps = rows("public_apps", "id,package_name,version_code,apk_url,apk_size_bytes")
     keep = {f"{a['package_name']}_{a['version_code']}.apk": a for a in apps}
-    packages = {a["package_name"] for a in apps}
 
-    managed = load_manifest(root)
+    removed = {r["package_name"] for r in rows("removed_apps", "package_name")}
+    existing = {r["package_name"] for r in rows("apps", "package_name")}
+    removed -= existing
+    removed -= PROTECTED_PACKAGES
+    known = (existing | removed) - PROTECTED_PACKAGES
 
-    # 1) حذف محدود: ملفات سجّلناها بأنفسنا فقط، وليست ضمن المنشور، وغير محمية.
     for apk in sorted(repo.glob("*.apk")):
-        if apk.name in keep:
+        if apk.name in keep or apk.name.rsplit("_", 1)[0] not in known:
             continue
-        if is_protected(apk.name):
-            print(f"skip protected: {apk.name}")
-            continue
-        if apk.name not in managed:
-            print(f"skip unmanaged: {apk.name}")
-            continue
-        print(f"delete managed: {apk.name}")
+        print(f"delete: {apk.name}")
         if not DRY_RUN:
             apk.unlink()
-        managed.discard(apk.name)
 
-    # 2) بيانات وصفية: تُحذف فقط لحزمة أُزيلت فعليًا من قاعدة البيانات.
-    removed = {r["package_name"] for r in rows("removed_apps", "package_name")}
-    removed -= {r["package_name"] for r in rows("apps", "package_name")}
-    removed = {p for p in removed if not is_protected(p)}
     for meta in (root / "metadata").glob("*.yml"):
         if meta.stem in removed:
             print(f"delete metadata: {meta.name}")
@@ -113,10 +83,6 @@ def main():
             continue
         with urllib.request.urlopen(app["apk_url"], timeout=600) as response, target.open("wb") as out:
             shutil.copyfileobj(response, out)
-        managed.add(name)
-
-    if not DRY_RUN:
-        save_manifest(root, managed)
 
     if not removed:
         return
@@ -129,7 +95,9 @@ def main():
             continue
         for tag in tags:
             if re.fullmatch(re.escape(package) + r"-v\d+", tag):
-                subprocess.run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=True)
+                print(f"delete release: {tag}")
+                if not DRY_RUN:
+                    subprocess.run(["gh", "release", "delete", tag, "--yes", "--cleanup-tag"], check=True)
         api(f"removed_apps?package_name=eq.{package}", "DELETE")
 
 

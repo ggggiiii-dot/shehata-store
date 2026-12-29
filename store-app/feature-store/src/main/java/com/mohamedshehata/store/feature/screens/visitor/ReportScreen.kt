@@ -1,5 +1,7 @@
 package com.mohamedshehata.store.feature.screens.visitor
 
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -43,8 +45,13 @@ fun ReportScreen(
 
     LaunchedEffect(username) { viewModel.resolve(username) }
 
+    val doneMessage = stringResource(R.string.report_sent)
+    val doneContext = LocalContext.current
     LaunchedEffect(state.isSent) {
-        if (state.isSent) onSent()
+        if (state.isSent) {
+            Toast.makeText(doneContext, doneMessage, Toast.LENGTH_LONG).show()
+            onSent()
+        }
     }
 
     StoreScreen(title = stringResource(R.string.report_title), onBack = onBack) { padding: PaddingValues ->

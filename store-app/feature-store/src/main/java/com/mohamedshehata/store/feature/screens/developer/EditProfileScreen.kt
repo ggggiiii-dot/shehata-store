@@ -1,5 +1,7 @@
 package com.mohamedshehata.store.feature.screens.developer
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -192,6 +194,7 @@ fun EditProfileScreen(
             if (state.isSaved) {
                 Text(
                     text = stringResource(R.string.edit_profile_saved),
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.bodyLarge
                 )

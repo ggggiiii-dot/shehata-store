@@ -130,15 +130,16 @@ jobs:
         run: |
           set -euo pipefail
           CURRENT="${PACKAGE}-v${VERSION_CODE}"
-          gh release list --limit 200 --json tagName --jq '.[].tagName' \
-            | grep "^${PACKAGE}-v" | grep -v "^${CURRENT}$" \
+          # بلا إصدارات قديمة يرجّع grep خطأ، فلا نُفشل الخطوة
+          gh release list --limit 1000 --json tagName --jq '.[].tagName' \
+            | { grep -E "^${PACKAGE//./\\.}-v[0-9]+$" || true; } | { grep -vx "$CURRENT" || true; } \
             | while read -r old; do
                 gh release delete "$old" --yes --cleanup-tag || true
               done
 
       - name: Finalize versions in database
         run: |
-          curl -sS -X POST "${SUPABASE_URL}/rest/v1/rpc/finalize_app_version" \
+          curl -sS --fail -X POST "${SUPABASE_URL}/rest/v1/rpc/finalize_app_version" \
             -H "apikey: ${SUPABASE_SERVICE_KEY}" \
             -H "Authorization: Bearer ${SUPABASE_SERVICE_KEY}" \
             -H "Content-Type: application/json" \
