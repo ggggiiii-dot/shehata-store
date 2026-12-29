@@ -128,7 +128,7 @@ class AppRepository(
         // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
         val apkUpload = apkUploader.upload(
             packageName = draft.packageName,
-            versionCode = draft.versionCode,
+            versionCode = draft.versionCode.toInt(),
             versionName = draft.versionName,
             file = apk,
             onProgress = { onProgress(UploadProgress(UploadStage.UPLOADING_APK, it)) }
@@ -159,7 +159,7 @@ class AppRepository(
             versionName = draft.versionName,
             apkPath = apkPath,
             apkSha256 = uploaded.sha256.ifBlank { sha },
-            apkSizeBytes = uploaded.sizeBytes.toInt(),
+            apkSizeBytes = uploaded.sizeBytes,
             changelog = draft.changelog.trim()
         )
         val result = safeApiCall { api.appsApi.create(insert) }
@@ -209,7 +209,7 @@ class AppRepository(
         // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
         val apkUpload = apkUploader.upload(
             packageName = draft.packageName,
-            versionCode = draft.versionCode,
+            versionCode = draft.versionCode.toInt(),
             versionName = draft.versionName,
             file = apk,
             onProgress = { onProgress(UploadProgress(UploadStage.UPLOADING_APK, it)) }
@@ -229,7 +229,7 @@ class AppRepository(
                     versionName = draft.versionName,
                     apkPath = apkPath,
                     apkSha256 = uploaded.sha256.ifBlank { sha },
-                    apkSizeBytes = uploaded.sizeBytes.toInt(),
+                    apkSizeBytes = uploaded.sizeBytes,
                     changelog = draft.changelog.trim()
                 )
             )
