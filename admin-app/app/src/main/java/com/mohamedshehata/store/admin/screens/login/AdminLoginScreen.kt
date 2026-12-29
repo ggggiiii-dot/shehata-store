@@ -56,7 +56,6 @@ fun AdminLoginScreen(
             AppTextField(
                 label = stringResource(R.string.admin_login_id_label),
                 helperText = stringResource(R.string.admin_login_id_hint),
-                placeholder = stringResource(R.string.admin_login_id_hint),
                 value = state.idCode,
                 onValueChange = viewModel::onIdCodeChange,
                 keyboardType = KeyboardType.Number
