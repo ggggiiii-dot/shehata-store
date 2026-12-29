@@ -42,6 +42,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install fdroidserver androguard
 
+      - name: Delete abandoned upload chunks
+        run: python .github/scripts/cleanup_chunks.py
+
       - name: Restore previously published repo
         run: |
           if git fetch origin gh-pages; then

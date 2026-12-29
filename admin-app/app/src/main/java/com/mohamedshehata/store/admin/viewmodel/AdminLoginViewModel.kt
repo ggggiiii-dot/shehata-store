@@ -43,7 +43,10 @@ class AdminLoginViewModel(
 
     fun login() {
         val current = _state.value
+        // لوحة المفاتيح العربية قد تكتب ١٢٣ بدل 123
         val idCode = current.idCode.filter { it.isLetterOrDigit() }
+            .map { if (it.isDigit()) it.digitToInt().toString() else it.toString() }
+            .joinToString("")
         if (idCode.isBlank() || current.password.isBlank()) {
             _state.update { it.copy(error = genericError()) }
             return

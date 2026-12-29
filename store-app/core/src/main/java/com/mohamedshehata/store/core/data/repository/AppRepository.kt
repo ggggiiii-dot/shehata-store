@@ -6,9 +6,7 @@ import com.mohamedshehata.store.core.data.model.StoreApp
 import com.mohamedshehata.store.core.data.remote.ApiClient
 import com.mohamedshehata.store.core.data.remote.AppInsert
 import com.mohamedshehata.store.core.data.remote.AppScreenshotInsert
-import com.mohamedshehata.store.core.data.remote.ApkUploader
 import com.mohamedshehata.store.core.data.remote.ChunkedApkUploader
-import com.mohamedshehata.store.core.data.remote.UploadedApk
 import com.mohamedshehata.store.core.data.remote.AppUpdate
 import com.mohamedshehata.store.core.data.remote.DownloadInsert
 import com.mohamedshehata.store.core.data.remote.StorageUploader
@@ -29,7 +27,6 @@ class AppRepository(
     private val api: ApiClient,
     private val auth: AuthRepository,
     private val storage: StorageUploader,
-    private val apkUploader: ApkUploader,
     private val chunkedUploader: ChunkedApkUploader,
     private val sessionManager: SessionManager
 ) {
@@ -109,40 +106,6 @@ class AppRepository(
     private suspend fun loadScreenshots(appId: String) =
         (safeApiCall { api.appsApi.screenshots("eq.$appId") } as? AppResult.Success)?.data.orEmpty()
 
-
-    // ===================== رفع الـAPK =====================
-
-    /**
-     * الرفع الأساسي بالقطع: لا يمر الملف على دالة لها مهلة، ولا يوجد أي توكن GitHub في التطبيق.
-     * لو فشل الرفع بالقطع وكان الملف صغيرًا (حتى 45 ميجا) نجرّب المسار القديم كاحتياط صريح.
-     */
-    private suspend fun uploadApkFile(
-        draft: AppDraft,
-        apk: File,
-        onProgress: (UploadProgress) -> Unit
-    ): AppResult<UploadedApk> {
-        val chunked = chunkedUploader.upload(
-            packageName = draft.packageName,
-            versionCode = draft.versionCode.toInt(),
-            versionName = draft.versionName,
-            file = apk,
-            onProgress = { index, total ->
-                onProgress(UploadProgress(UploadStage.UPLOADING_APK, (index * 100) / total))
-            }
-        )
-        if (chunked is AppResult.Success) return chunked
-        if (apk.length() <= AppConfig.MAX_APK_BYTES) {
-            return apkUploader.upload(
-                packageName = draft.packageName,
-                versionCode = draft.versionCode.toInt(),
-                versionName = draft.versionName,
-                file = apk,
-                onProgress = { onProgress(UploadProgress(UploadStage.UPLOADING_APK, it)) }
-            )
-        }
-        return chunked
-    }
-
     // ===================== رفع جديد =====================
 
     suspend fun createApp(
@@ -162,11 +125,11 @@ class AppRepository(
         onProgress(UploadProgress(UploadStage.HASHING, 0))
         val sha = sha256(apk)
 
-        // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
-        val apkUpload = uploadApkFile(draft, apk, onProgress)
+        val apkUpload = chunkedUploader.upload(apk) {
+            onProgress(UploadProgress(UploadStage.UPLOADING_APK, it))
+        }
         if (apkUpload is AppResult.Failure) return apkUpload
-        val uploaded = (apkUpload as AppResult.Success).data
-        val apkPath = uploaded.url
+        val apkPath = (apkUpload as AppResult.Success).data
 
         val iconUrl = uploadIcon(developerId, icon, onProgress) ?: ""
         onProgress(UploadProgress(UploadStage.SAVING, 95))
@@ -189,8 +152,8 @@ class AppRepository(
             versionCode = draft.versionCode,
             versionName = draft.versionName,
             apkPath = apkPath,
-            apkSha256 = uploaded.sha256.ifBlank { sha },
-            apkSizeBytes = uploaded.sizeBytes,
+            apkSha256 = sha,
+            apkSizeBytes = apk.length(),
             changelog = draft.changelog.trim()
         )
         val result = safeApiCall { api.appsApi.create(insert) }
@@ -237,11 +200,11 @@ class AppRepository(
 
         onProgress(UploadProgress(UploadStage.HASHING, 0))
         val sha = sha256(apk)
-        // الـAPK يذهب إلى GitHub Releases عبر دالة upload-apk؛ سوبابيز نصوص فقط.
-        val apkUpload = uploadApkFile(draft, apk, onProgress)
+        val apkUpload = chunkedUploader.upload(apk) {
+            onProgress(UploadProgress(UploadStage.UPLOADING_APK, it))
+        }
         if (apkUpload is AppResult.Failure) return apkUpload
-        val uploaded = (apkUpload as AppResult.Success).data
-        val apkPath = uploaded.url
+        val apkPath = (apkUpload as AppResult.Success).data
 
         // الأيقونة لا تتغير مع كل إصدار؛ تُعدّل من بيانات التطبيق فقط (مذكور في README).
         onProgress(UploadProgress(UploadStage.SAVING, 90))
@@ -253,8 +216,8 @@ class AppRepository(
                     versionCode = draft.versionCode,
                     versionName = draft.versionName,
                     apkPath = apkPath,
-                    apkSha256 = uploaded.sha256.ifBlank { sha },
-                    apkSizeBytes = uploaded.sizeBytes,
+                    apkSha256 = sha,
+                    apkSizeBytes = apk.length(),
                     changelog = draft.changelog.trim()
                 )
             )
@@ -395,7 +358,6 @@ class AppRepository(
     }
 
     companion object {
-        const val BUCKET_APK_STAGING = "apk-staging"
         const val BUCKET_ICONS = "icons"
         const val BUCKET_SCREENSHOTS = "screenshots"
         const val BUCKET_AVATARS = "avatars"
